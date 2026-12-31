@@ -21,6 +21,7 @@
         "mpd", // not sure what this does...
         "custom/dictator",
         "custom/director",
+        "battery",  // hides itself on machines without a battery
         "clock",
         "privacy",  // not sure what this does. I think this is whether they are accessing my video/microphone.
         "tray"
@@ -177,22 +178,25 @@
         "format-icons": ["", "", "", "", "", "", "", "", ""]
     },
     "battery": {
+        // No "bat" set: waybar uses whatever is in /sys/class/power_supply (BAT0, BAT1, ...).
+        // With no battery at all (desktop), the module has nothing to show and stays hidden.
+        "interval": 30,
         "states": {
-            // "good": 95,
             "warning": 30,
             "critical": 15
         },
-        "format": "{capacity}% {icon}",
-        "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
-        "format-plugged": "{capacity}% ",
-        "format-alt": "{time} {icon}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
-        "format-icons": ["", "", "", "", ""]
-    },
-    "battery#bat2": {
-        "bat": "BAT2"
+        // Nerd Font (Material Design) icons, one per 10%: 0% ... 100%. Waybar picks the icon from the
+        // capacity, and uses the "charging" set while charging, "plugged" when full on AC.
+        "format": "{icon} {capacity}%",
+        "format-full": "{icon} {capacity}%",
+        "format-alt": "{icon} {time}",
+        "format-time": "{H}h{M:02}m",
+        "tooltip-format": "{capacity}% {timeTo}, {power:.1f} W",
+        "format-icons": {
+            "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
+            "plugged": ["󰚥"],
+            "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+        }
     },
     "network": {
         // "interface": "wlp2*", // (Optional) To force the use of this interface
