@@ -11,9 +11,11 @@ files = [{ kind = "gen", src = "alacritty/gen_config.py", dest = "alacritty/alac
 [configs.nvim]
 files = [{ kind = "gen", src = "nvim/gen_config.py", dest = "nvim/init.lua" },
          { kind = "gen", src = "nvim/gen_chromat_theme.py", dest = "nvim/colors/chromat.lua" },
+         { kind = "link", src = "nvim/lazy-lock.json", dest = "nvim/lazy-lock.json" },
          { kind = "link", src = "nvim/plugins/treesitter.lua", dest = "nvim/lua/plugins/treesitter.lua" }]
 [configs.lsd]
 files = [{ kind = "link", src = "lsd/config.yaml", dest = "lsd/config.yaml" },
          { kind = "link", src = "lsd/colors.yaml", dest = "lsd/colors.yaml" }]
 [configs.portals]
 files = [{ kind = "link", src = "xdg-desktop-portal/sway-portals.conf", dest = "xdg-desktop-portal/sway-portals.conf" }]
+
