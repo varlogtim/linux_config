@@ -1,0 +1,3 @@
+description = "notify-send: screenshot notifications in the sway config [used by sway/template.config:355]"
+providers = ["distro"]
+check = { cmd = "notify-send", version_cmd = "notify-send --version" }

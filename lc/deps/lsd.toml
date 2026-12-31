@@ -1,0 +1,14 @@
+description = "lsd: ls replacement (bashrc alias ls=lsd; config in lsd/) [used by bashrcs/main.bashrc.sh:15]"
+min = "0.23"         # custom colors (lsd/colors.yaml)
+providers = ["binary", "distro", "source"]
+check = { cmd = "lsd", version_cmd = "lsd --version" }
+
+[binary]
+url = "https://github.com/lsd-rs/lsd/releases/download/v{version}/lsd-v{version}-{arch}-unknown-linux-musl.tar.gz"
+strip = 1
+bins = ["lsd"]
+
+[source]
+url = "https://github.com/lsd-rs/lsd"
+type = "cargo"
+tag_prefix = "v"

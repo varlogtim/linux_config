@@ -1,0 +1,36 @@
+# Pinned release versions. Bump deliberately.
+# Precedence: command line (SWAY_VERSION=1.11) > hosts/<host>.toml > distros/<id>.toml > this file.
+# sha256 of binary assets lives in checksums.toml (`lc checksum <dep>` prints the line).
+
+[versions]
+sway = "1.12"
+wlroots = "0.20.2"
+fzf = "0.75.0"
+ripgrep = "16.0.0"
+neovim = "0.12.7"
+alacritty = "0.17.0"
+# juggler has no tags/releases: the pin maps to a commit on main (2026-10-31). Tag one and drop `ref`.
+juggler = { version = "0.0.0-git05eda04", ref = "05eda04d34cfd55a5755051a46aa49dbdc5cb7cb" }
+hack-nerd-font = "3.5.1"
+go = "1.24.1"
+rust = "1.100.1"            # ripgrep 16.0.0 needs rustc >= 1.96 (1.88 failed the build)
+wayland-protocols = "1.50"  # wlroots 0.20 needs >= 1.47
+waybar = "0.16.0"
+# Library chain: built only when the distro's copy is below a dependant's needs (e.g. Ubuntu 24.04)
+wayland = "1.26.0"
+libinput = "1.32.0"
+libxkbcommon = "1.13.2"
+libdrm = "2.4.134"
+pixman = "0.46.4"
+swaylock = "1.8.6"
+fuzzel = "1.15.0"
+swaync = "0.12.7"
+lazygit = "0.67.0"
+grim = "1.5.0"
+slurp = "1.5.0"
+wl-clipboard = "2.3.0"
+cliphist = "0.7.0"
+brightnessctl = "0.5.1"
+direnv = "2.38.2"
+lsd = "1.2.0"
+kubectl = "1.37.3"

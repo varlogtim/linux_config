@@ -1,0 +1,16 @@
+description = "fuzzel: launcher and dmenu (sway $menu, cliphist picker; config sway/fuzzel.ini.template) [used by sway/template.config:349]"
+min = "1.9"          # --dmenu and the ini keys in fuzzel.ini.template; 1.9.2 = Ubuntu 24.04
+providers = ["distro", "source"]
+check = { cmd = "fuzzel", version_cmd = "fuzzel --version" }
+requires = ["pixman", "wayland-protocols"]
+
+[needs]   # from fuzzel's meson.build at 1.15.0 (fcft and tllist come from its meson wraps when the system's are older)
+"1.15" = ["pixman>=0.46.0", "wayland-protocols>=1.41"]
+"default" = []
+
+[source]
+url = "https://codeberg.org/dnkl/fuzzel.git"
+type = "meson"
+opts = ["-Denable-cairo=enabled", "-Dpng-backend=libpng", "-Dsvg-backend=nanosvg", "--wrap-mode=default"]   # fcft/tllist wraps
+pkgconfig = ["fontconfig", "freetype2", "wayland-client", "wayland-cursor", "xkbcommon", "cairo", "libpng"]
+groups = ["wayland-dev", "launcher-dev"]

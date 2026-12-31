@@ -1,0 +1,19 @@
+# sha256 of binary assets, per dep, version and machine arch. `lc checksum <dep>` downloads the asset and
+# prints the line to paste under [sha256]; review, then commit. A binary provider without a hash is skipped.
+# fzf/go/rust match the upstream-published sums; neovim and Hack.zip have none upstream (reproduced twice).
+[sha256]
+fzf."0.75.0".x86_64 = "0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c"
+neovim."0.12.7".x86_64 = "bb488a65a18b75c4bf35f128ac91b962eab845ba0e89685f33609b70f6090a12"
+hack-nerd-font."3.5.1".x86_64 = "fa24da7de7cefe7766614d27762570b20453c852fc1d5b657111666df9a5e449"
+go."1.24.1".x86_64 = "cb2396bae64183cdccf81a9a6df0aea3bce9511fc21469fb89a0c00470088073"
+rust."1.88.0".x86_64 = "7b5437c1d18a174faae253a18eac22c32288dccfc09ff78d5ee99b7467e21bca"    # old pin, kept for rollback
+rust."1.100.1".x86_64 = "cf0d1dc00dbccc0bc63ec0bdb3da8bafe3e969cb3fbfa36dc5e6205467a50fea"
+lazygit."0.67.0".x86_64 = "0347b058ceccd067f412e6db1a40217a4161fca53663183ffe34d0ac429a3f87"
+cliphist."0.7.0".x86_64 = "d21ca6846bd25f7bd2dabb157912e2e07226db76be32885bc53d7f27db98d08a"
+direnv."2.38.2".x86_64 = "148820a187930d36ca6a204504e5cdb30d8396cd1a97e64c3b3f10d793c11247"
+lsd."1.2.0".x86_64 = "77849da1210336534258551a581401ba19ae6b8d7b66a2a1feff148ad41e3814"
+kubectl."1.37.3".x86_64 = "9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c"    # = dl.k8s.io .sha256
+
+# Optional supply-chain check: the commit a source tag must resolve to.
+[commits]
+# sway = { "1.12" = "<40 hex>" }

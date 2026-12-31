@@ -1,0 +1,8 @@
+description = "Mako (Python templating) for rendering configs [used by sway/gen_config.py:9]"
+min = "1.1"
+providers = ["distro"]
+quiet = true
+[check]
+version_cmd = "python3 -c 'import mako; print(mako.__version__)'"
+# a directory path, so the origin check (dpkg -S / pacman -Qo) can name the package
+find = "python3 -c 'import mako, os; print(os.path.dirname(mako.__file__))' 2>/dev/null"

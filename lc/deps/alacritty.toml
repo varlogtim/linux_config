@@ -1,0 +1,13 @@
+description = "alacritty terminal (cargo) [used by sway/template.config:105]"
+min = "0.13"
+providers = ["distro", "source"]
+check.cmd = "alacritty"
+# cargo has no "install data" step: terminfo, desktop file, icon and man page come from deps/alacritty.py
+
+[source]
+url = "https://github.com/alacritty/alacritty"
+type = "cargo"
+tag_prefix = "v"
+subdir = "alacritty"
+pkgconfig = ["freetype2", "fontconfig", "xkbcommon"]
+groups = ["terminal-dev"]

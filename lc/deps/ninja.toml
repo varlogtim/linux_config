@@ -1,0 +1,5 @@
+description = "build tool: ninja (distro-only) [used by lc/lcengine/builders.py:17]"
+min = "1.10"
+providers = ["distro"]
+quiet = true
+check.cmd = "ninja"

@@ -1,0 +1,4 @@
+description = "C/C++ compiler (build tool; distro-only) [used by lc/lcengine/builders.py:17]"
+providers = ["distro"]
+quiet = true
+check.cmd = "cc"

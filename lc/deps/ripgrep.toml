@@ -1,0 +1,8 @@
+description = "ripgrep (distro-first; cargo fallback) [used by nvim/init.template.lua:434 (fzf-lua live_grep runs rg)]"
+min = "13.0"
+providers = ["distro", "source"]
+check = { cmd = "rg", version_cmd = "rg --version" }
+
+[source]
+url = "https://github.com/BurntSushi/ripgrep"
+type = "cargo"

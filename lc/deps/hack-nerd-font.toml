@@ -1,0 +1,14 @@
+description = "Hack Nerd Font (the release zip is the 'source' for a font) [used by sway/template.config:37]"
+# unversioned: any installed copy counts; `find` prints a path when it is present
+providers = ["binary", "distro"]
+check.find = "fc-list ':family=Hack Nerd Font' file 2>/dev/null | head -n1 | sed 's/: *$//'"
+post = 'fc-cache -f "$LOCAL/share/fonts" >/dev/null 2>&1 || true'
+
+[binary]
+url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v{version}/Hack.zip"
+kind = "zip"
+into = "share/fonts/hack-nerd-font"
+
+[source]
+upstream = "https://github.com/ryanoasis/nerd-fonts"
+tag_prefix = "v"

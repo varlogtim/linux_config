@@ -1,0 +1,19 @@
+# Which configs exist and where they go (dest is relative to ~/.config). Data only. See lcengine/configs.py.
+[configs.sway]
+files = [{ kind = "gen", src = "sway/gen_config.py", dest = "sway/config" }]
+[configs.fuzzel]
+files = [{ kind = "link", src = "sway/fuzzel.ini.template", dest = "fuzzel/fuzzel.ini" }]
+[configs.waybar]
+files = [{ kind = "gen", src = "waybar/gen_config.py", dest = "waybar/config.jsonc" },
+         { kind = "gen", src = "waybar/gen_style.py", dest = "waybar/style.css" }]
+[configs.alacritty]
+files = [{ kind = "gen", src = "alacritty/gen_config.py", dest = "alacritty/alacritty.toml" }]
+[configs.nvim]
+files = [{ kind = "gen", src = "nvim/gen_config.py", dest = "nvim/init.lua" },
+         { kind = "gen", src = "nvim/gen_chromat_theme.py", dest = "nvim/colors/chromat.lua" },
+         { kind = "link", src = "nvim/plugins/treesitter.lua", dest = "nvim/lua/plugins/treesitter.lua" }]
+[configs.lsd]
+files = [{ kind = "link", src = "lsd/config.yaml", dest = "lsd/config.yaml" },
+         { kind = "link", src = "lsd/colors.yaml", dest = "lsd/colors.yaml" }]
+[configs.portals]
+files = [{ kind = "link", src = "xdg-desktop-portal/sway-portals.conf", dest = "xdg-desktop-portal/sway-portals.conf" }]

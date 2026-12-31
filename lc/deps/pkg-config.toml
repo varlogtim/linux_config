@@ -1,0 +1,5 @@
+description = "build tool: pkg-config (distro-only) [used by lc/lcengine/builders.py:17]"
+min = "0.29"
+providers = ["distro"]
+quiet = true
+check.cmd = "pkg-config"

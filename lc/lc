@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""linux_config dependency engine. Standard library only (Python >= 3.11 for tomllib)."""
+import sys
+
+if sys.version_info < (3, 11):
+    sys.exit(f"lc needs Python >= 3.11 (tomllib); this is {sys.version.split()[0]}")
+
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lcengine.cli import main  # noqa: E402
+
+sys.exit(main())
