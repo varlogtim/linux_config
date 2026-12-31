@@ -1,0 +1,15 @@
+# hosts/<hostname>.toml beats distros/*.toml and versions.toml (the command line still beats it).
+# HOST defaults to `hostname -s`; override with HOST=laptop.
+
+# [versions]                # per-host pins go here, e.g. sway = "1.12" (the laptop uses the default 1.12)
+
+[deps.ripgrep]              # prefer the distro's ripgrep here
+providers = ["distro", "source"]
+
+[settings]                  # a mirror on the home LAN, once it exists
+local_mirror = "/srv/mirror"
+
+[config]                    # knobs for config generators: CFG_OUTPUT_NAME, ...
+output_name = "eDP-1"
+output_mode = "2560x1600@165Hz"
+scale = "1.5"

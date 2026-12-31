@@ -1,0 +1,14 @@
+# `lc <group>` / `make <group>` resolves every member: it prints one plan for the whole group and asks first.
+[groups]
+core-tools = ["git", "cc", "make", "pkg-config", "meson", "ninja", "cmake", "go", "rust", "python-mako"]
+cli = ["fzf", "ripgrep", "neovim", "lsd", "lazygit", "direnv"]
+terminal = ["alacritty"]
+wayland-core = ["wayland-protocols", "wlroots", "sway", "waybar"]
+# what the sway config calls (exec / bindsym) besides sway itself
+desktop = ["swaylock", "fuzzel", "swaync", "grim", "slurp", "wl-clipboard", "cliphist", "brightnessctl", "pactl", "notify-send", "xdg-desktop-portal-wlr"]
+audio = ["mpd"]
+dev = ["kubectl"]
+mine = ["juggler"]
+fonts = ["hack-nerd-font"]
+# distro-only (system tier)
+system = ["obs", "pavucontrol", "docker"]

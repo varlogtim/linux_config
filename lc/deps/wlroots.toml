@@ -1,0 +1,22 @@
+description = "wlroots compositor library (sway 1.12 needs 0.20.x; sway 1.11 needs 0.19.x) [used by lc/deps/sway.toml:6]"
+min = "0.18"
+providers = ["distro", "source"]
+quiet = true
+# libraries it links; each is "accept the system one if new enough, else build it" (see needs)
+requires = ["wayland", "wayland-protocols", "libdrm", "libxkbcommon", "pixman", "libinput"]
+# the pkg-config module name carries the API version, so it follows the pin
+check.pkgconfig = ["wlroots-{majmin}", "wlroots"]
+
+# From wlroots' meson.build at 0.18.2 / 0.19.2 / 0.20.2. libinput is raised from its floor (1.19) to 1.26 on
+# purpose: sway needs 1.26, and one process must not mix two libinputs.
+[needs]
+"0.20" = ["wayland>=1.24.0", "wayland-protocols>=1.47", "libdrm>=2.4.129", "libxkbcommon>=1.8.0", "pixman>=0.43", "libinput>=1.26"]
+"0.19" = ["wayland>=1.23.1", "wayland-protocols>=1.41", "libdrm>=2.4.122", "pixman>=0.43", "libinput>=1.26"]
+"0.18" = ["wayland>=1.23", "wayland-protocols>=1.35", "libdrm>=2.4.122", "pixman>=0.42", "libinput>=1.26"]
+
+[source]
+url = "https://gitlab.freedesktop.org/wlroots/wlroots.git"
+type = "meson"
+opts = ["-Dexamples=false"]
+pkgconfig = ["wayland-server", "libdrm", "xkbcommon", "pixman-1", "libinput", "libseat", "gbm", "egl", "glesv2"]
+groups = ["wayland-dev"]

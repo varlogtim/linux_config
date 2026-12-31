@@ -1,0 +1,16 @@
+description = "SwayNotificationCenter (swaync + swaync-client; sway: Pause / $mod+Pause) [used by sway/template.config:375]"
+min = "0.9"          # swaync-client -t / -d (both exist in 0.9); 0.9.0 = Ubuntu 24.04
+providers = ["distro", "source"]
+check = { cmd = "swaync", version_cmd = "swaync --version" }
+# Source: 0.12 needs gtk4 >= 4.16, libadwaita >= 1.6.1, gtk4-layer-shell >= 1.0.4. Ubuntu 24.04 has none of
+# those, so there it is distro-only in practice (the plan reports the missing modules).
+
+[source]
+url = "https://github.com/ErikReider/SwayNotificationCenter"
+type = "meson"
+tag_prefix = "v"
+opts = ["-Dman-pages=false", "-Dsystemd-service=false", "-Dpulse-audio=true"]
+pkgconfig = ["gtk4>=4.16.13", "gtk4-wayland", "gtk4-layer-shell-0>=1.0.4", "libadwaita-1>=1.6.1", "json-glib-1.0",
+             "gee-0.8>=0.20.6", "gio-unix-2.0", "wayland-client>=1.23.0", "libpulse", "libpulse-mainloop-glib"]
+groups = ["notify-dev"]
+build_deps = ["vala", "sassc", "blueprint-compiler"]   # tools: not visible to pkg-config

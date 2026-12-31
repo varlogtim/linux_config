@@ -1,0 +1,4 @@
+description = "sassc: SCSS compiler (build tool for swaync's stylesheet) [used by lc/deps/swaync.toml:16]"
+providers = ["distro"]
+quiet = true
+check = { cmd = "sassc", version_cmd = "sassc --version" }

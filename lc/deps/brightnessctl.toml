@@ -1,0 +1,11 @@
+description = "brightnessctl: backlight keys (sway: XF86MonBrightnessUp/Down) [used by sway/template.config:244]"
+providers = ["distro", "source"]
+check = { cmd = "brightnessctl", version_cmd = "brightnessctl --version" }
+
+[source]
+# ENABLE_SYSTEMD=1: set brightness through logind (no setuid, no udev rule to install as root)
+url = "https://github.com/Hummer12007/brightnessctl"
+type = "make"
+opts = ["ENABLE_SYSTEMD=1"]
+pkgconfig = ["libsystemd"]
+groups = ["wayland-dev"]

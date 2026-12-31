@@ -1,0 +1,11 @@
+description = "slurp: select a region (sway: Print -> grim -g \"$(slurp)\") [used by sway/template.config:355]"
+providers = ["distro", "source"]
+check = { cmd = "slurp", version_cmd = "slurp -v" }
+
+[source]
+url = "https://github.com/emersion/slurp"
+type = "meson"
+tag_prefix = "v"
+opts = ["-Dman-pages=disabled"]
+pkgconfig = ["wayland-client", "wayland-cursor", "wayland-protocols>=1.32", "cairo", "xkbcommon"]
+groups = ["wayland-dev"]

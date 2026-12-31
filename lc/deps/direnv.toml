@@ -1,0 +1,14 @@
+description = "direnv (bashrc: eval \"$(direnv hook bash)\"; binary-first: static Go binary) [used by bashrcs/main.bashrc.sh:92]"
+providers = ["binary", "distro", "source"]
+check = { cmd = "direnv", version_cmd = "direnv version" }
+
+[binary]
+url = "https://github.com/direnv/direnv/releases/download/v{version}/direnv.linux-{goarch}"
+kind = "file"
+bins = ["direnv"]
+
+[source]
+url = "https://github.com/direnv/direnv"
+type = "go"
+tag_prefix = "v"
+opts = ["."]

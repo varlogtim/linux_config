@@ -1,0 +1,12 @@
+description = "libwayland (client/server libs; wlroots 0.20 needs >= 1.24.0) [used by lc/deps/sway.toml:6]"
+min = "1.21"         # lowest of anything we build (sway: >= 1.21.0)
+providers = ["distro", "source"]
+quiet = true
+check.pkgconfig = "wayland-server"
+
+[source]
+url = "https://gitlab.freedesktop.org/wayland/wayland.git"
+type = "meson"
+opts = ["-Ddocumentation=false", "-Dtests=false"]
+pkgconfig = ["libffi", "expat", "libxml-2.0"]
+groups = ["wayland-build-libs"]

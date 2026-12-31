@@ -1,0 +1,81 @@
+# Arch Linux (and arch-likes via ID_LIKE: Manjaro, EndeavourOS, CachyOS). Only this file knows pacman package names.
+
+[distro]
+package_manager = "pacman"      # adapter in lcengine/distro.py: candidate = pacman -Si, owner = pacman -Qqo
+install = ["sudo", "pacman", "-Sy", "--needed", "--noconfirm"]   # -y refreshes the package database first (user decision 2026-12-20)
+fallback_same_name = true       # an unmapped dep tries a package of the same name (Arch names are mostly generic)
+system_libexec = "/usr/lib"     # xdg-desktop-portal lives in /usr/lib on Arch
+display_manager = ""            # none by default on Arch (set e.g. "sddm" if you installed one)
+pam_dir = "/etc/pam.d"
+
+[bootstrap]
+base = ["core", "toolchain", "build-systems", "scripting"]
+
+[bootstrap.groups]
+core = ["git", "curl", "tar", "unzip", "xz", "zstd", "gzip", "rsync", "which"]
+toolchain = ["base-devel", "pkgconf"]
+build-systems = ["cmake", "ninja", "meson", "scdoc", "gettext"]
+scripting = ["python", "python-pip"]
+wayland-dev = ["wayland", "wayland-protocols", "libxkbcommon", "libinput", "pixman", "libdrm", "seatd", "hwdata",
+               "libdisplay-info", "libliftoff", "mesa", "vulkan-headers", "glslang", "libxcb", "xcb-util-wm",
+               "xcb-util-renderutil", "xcb-util-errors", "libevdev", "systemd-libs", "json-c", "pcre2", "cairo",
+               "pango", "gdk-pixbuf2", "libpng", "libjpeg-turbo", "pam"]
+wayland-build-libs = ["libffi", "expat", "libxml2"]
+libinput-build-libs = ["libevdev", "mtdev", "systemd-libs"]
+gtk-dev = ["gtkmm3", "gtk3", "gtk-layer-shell", "jsoncpp", "libsigc++", "libdbusmenu-gtk3", "libnl", "libpulse",
+           "playerctl", "libmpdclient", "upower", "wireplumber", "json-glib", "libhandy", "vala", "sassc",
+           "gobject-introspection", "fmt", "spdlog"]
+# glib2-devel: gdbus-codegen (split out of glib2 on Arch; the build failed without it)
+waybar-dev = ["gtkmm3", "glibmm", "gtk3", "jsoncpp", "libsigc++", "libdbusmenu-gtk3", "libnl", "libpulse", "pipewire",
+              "playerctl", "libmpdclient", "upower", "libxkbcommon", "wayland", "wayland-protocols", "systemd-libs",
+              "glib2-devel", "fmt", "spdlog", "gtk-layer-shell"]
+terminal-dev = ["freetype2", "fontconfig", "libxkbcommon"]
+system-runtime = ["pipewire", "pipewire-pulse", "wireplumber", "xdg-desktop-portal", "xdg-desktop-portal-gtk", "polkit",
+                  "seatd", "xorg-xwayland", "dbus", "mesa", "vulkan-radeon"]
+
+glib-dev = ["glib2", "glib2-devel"]
+launcher-dev = ["fontconfig", "freetype2", "libpng", "cairo", "fcft", "tllist"]
+notify-dev = ["vala", "gtk4", "gtk4-layer-shell", "libadwaita", "json-glib", "libgee", "libpulse", "sassc",
+              "blueprint-compiler", "granite"]
+
+[packages]          # dep -> Arch package; fzf ripgrep neovim alacritty git meson ninja cmake make use their own name
+cc = "gcc"
+pkg-config = "pkgconf"
+rust = "rust"
+go = "go"
+python-mako = "python-mako"
+hack-nerd-font = "ttf-hack-nerd"
+wlroots = "wlroots0.20"
+sway = "sway"
+obs = "obs-studio"
+wayland-protocols = "wayland-protocols"
+pavucontrol = "pavucontrol"
+waybar = "waybar"
+swaylock = "swaylock"
+fuzzel = "fuzzel"
+lazygit = "lazygit"
+grim = "grim"
+slurp = "slurp"
+wl-clipboard = "wl-clipboard"
+cliphist = "cliphist"
+brightnessctl = "brightnessctl"
+direnv = "direnv"
+lsd = "lsd"
+# desktop apps (lc new, reviewed 2026-12-08)
+vala = "vala"
+swaync = "swaync"
+pactl = "libpulse"
+notify-send = "libnotify"
+
+# rolling distro: distro first for everything that has a package (the recipes' defaults already say so)
+[system_setup]
+swaylock-pam = """
+# swaylock cannot unlock the screen without a PAM service file (root-owned, so we only print it):
+echo 'auth include login' | sudo tee /etc/pam.d/swaylock"""
+brightness-udev = """
+# only if brightnessctl was NOT built with logind support (ENABLE_SYSTEMD=1):
+sudo usermod -aG video $USER     # then add a udev rule giving group video write access to /sys/class/backlight/*/brightness"""
+docker = """
+# docker: start the daemon and let your user talk to it (log out and back in afterwards)
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER"""

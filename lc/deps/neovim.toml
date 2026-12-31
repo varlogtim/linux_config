@@ -1,0 +1,16 @@
+description = "neovim (distro if new enough, else release tarball, else source) [used by tools/git_set_global_config.sh:17]"
+min = "0.11"         # the config uses vim.lsp.config / vim.lsp.enable
+providers = ["distro", "binary", "source"]
+check = { cmd = "nvim", version_cmd = "nvim --version" }
+
+[binary]
+url = "https://github.com/neovim/neovim/releases/download/v{version}/nvim-linux-{arch}.tar.gz"
+strip = 1
+
+[source]
+# the top-level Makefile drives CMake (and builds the bundled LuaJIT/libuv/treesitter deps)
+url = "https://github.com/neovim/neovim"
+type = "make"
+tag_prefix = "v"
+opts = ["CMAKE_BUILD_TYPE=Release", "CMAKE_INSTALL_PREFIX={prefix}"]
+build_deps = ["cmake", "ninja"]

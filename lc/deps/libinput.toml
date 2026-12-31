@@ -1,0 +1,12 @@
+description = "libinput (sway needs >= 1.26) [used by lc/deps/sway.toml:6]"
+min = "1.19"
+providers = ["distro", "source"]
+quiet = true
+check.pkgconfig = "libinput"
+
+[source]
+url = "https://gitlab.freedesktop.org/libinput/libinput.git"
+type = "meson"
+opts = ["-Dtests=false", "-Ddebug-gui=false", "-Ddocumentation=false", "-Dlibwacom=false"]
+pkgconfig = ["libevdev", "mtdev", "libudev"]
+groups = ["libinput-build-libs"]

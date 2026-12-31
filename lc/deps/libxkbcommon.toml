@@ -1,0 +1,11 @@
+description = "xkbcommon (wlroots 0.20 needs >= 1.8.0, sway >= 1.5.0) [used by lc/deps/sway.toml:6]"
+min = "1.5"
+providers = ["distro", "source"]
+quiet = true
+check.pkgconfig = "xkbcommon"
+
+[source]
+url = "https://github.com/xkbcommon/libxkbcommon"
+type = "meson"
+tag_prefix = "xkbcommon-"
+opts = ["-Denable-docs=false", "-Denable-tools=false", "-Denable-x11=false", "-Denable-wayland=false"]

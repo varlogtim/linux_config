@@ -1,0 +1,4 @@
+description = "xdg-desktop-portal-wlr: screen sharing / OBS capture under sway (started by the sway config) [used by sway/template.config:31]"
+providers = ["distro"]
+check.find = 'ls /usr/libexec/xdg-desktop-portal-wlr /usr/lib/xdg-desktop-portal-wlr 2>/dev/null | head -1'
+check.version_cmd = 'p=$(ls /usr/libexec/xdg-desktop-portal-wlr /usr/lib/xdg-desktop-portal-wlr 2>/dev/null | head -1); "$p" --version'

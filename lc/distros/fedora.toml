@@ -1,0 +1,22 @@
+# Fedora: a worked example of "adding a distro" (UNTESTED). No Python needed: the dnf adapter already exists.
+[distro]
+package_manager = "dnf"
+install = ["sudo", "dnf", "install", "-y"]
+fallback_same_name = false
+display_manager = ""      # graphical login service, e.g. "gdm3"; "" = none
+system_libexec = "/usr/libexec"
+
+[bootstrap]
+base = ["core", "toolchain", "build-systems", "scripting"]
+
+[bootstrap.groups]
+core = ["git", "curl", "tar", "unzip", "xz", "zstd", "gzip", "rsync"]
+toolchain = ["gcc", "gcc-c++", "make", "pkgconf-pkg-config"]
+build-systems = ["cmake", "ninja-build", "meson", "scdoc", "gettext"]
+scripting = ["python3", "python3-pip"]
+
+[packages]          # everything else (alacritty, juggler, hack-nerd-font, ...) has binary/source providers
+sway = "sway"
+fzf = "fzf"
+ripgrep = "ripgrep"
+neovim = "neovim"

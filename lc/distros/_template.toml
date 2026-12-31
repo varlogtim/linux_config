@@ -1,0 +1,20 @@
+# Copy to distros/<ID>.toml, where <ID> is /etc/os-release ID (or an ID_LIKE token).
+[distro]
+package_manager = ""      # pacman | apt | dnf (a new family = one small class in lcengine/distro.py)
+install = []              # e.g. ["sudo", "zypper", "install", "-y"]
+fallback_same_name = false
+display_manager = ""      # graphical login service, e.g. "gdm3"; "" = none
+system_libexec = "/usr/libexec"
+
+[bootstrap]
+base = ["core", "toolchain", "build-systems", "scripting"]
+
+[bootstrap.groups]        # abstract group -> packages; recipes name groups such as wayland-dev, terminal-dev
+core = []
+toolchain = []
+build-systems = []
+scripting = []
+
+[packages]                # dep -> package name ("" = deliberately none). Unmapped deps use binary/source.
+
+# Optional, same tables as any layer: [versions], [deps.<name>], [profile]/[profiles.*], [system_setup]

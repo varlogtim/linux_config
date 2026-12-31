@@ -1,0 +1,14 @@
+description = "lazygit: terminal UI for git (binary-first: static Go binary) [used by nvim/init.template.lua:177]"
+providers = ["binary", "distro", "source"]     # Ubuntu 24.04 has no lazygit package
+check = { cmd = "lazygit", version_cmd = "lazygit --version", version_regex = 'version=([0-9][0-9.]*)' }
+
+[binary]
+# x86_64 only as written: upstream names the arm asset "arm64" ({goarch}), the x86 one "x86_64" ({arch})
+url = "https://github.com/jesseduffield/lazygit/releases/download/v{version}/lazygit_{version}_linux_{arch}.tar.gz"
+bins = ["lazygit"]
+
+[source]
+url = "https://github.com/jesseduffield/lazygit"
+type = "go"
+tag_prefix = "v"
+opts = ["."]

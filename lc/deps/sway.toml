@@ -1,0 +1,20 @@
+description = "sway: i3-compatible Wayland compositor [used by sway_start.sh:6]"
+min = "1.9"          # the repo's sway config validates on 1.9 (`sway -C` on Ubuntu 24.04, 2026-12-05)
+providers = ["distro", "source"]    # per-distro order lives in distros/<id>.toml
+check = { cmd = "sway", version_cmd = "sway --version" }
+# sway links these; wlroots is the one that matters (sway's meson.build pins it to a minor series)
+requires = ["wlroots", "wayland", "wayland-protocols", "libinput", "libxkbcommon"]
+needs_for = ["source"]   # distro sway brings its own wlroots; constraints only guard our builds
+
+# From sway's meson.build at 1.10.1 / 1.11 / 1.12
+[needs]
+"1.12" = ["wlroots>=0.20,<0.21", "wayland-protocols>=1.41", "libinput>=1.26", "libxkbcommon>=1.5", "wayland>=1.21"]
+"1.11" = ["wlroots>=0.19,<0.20", "wayland-protocols>=1.24", "libinput>=1.26", "libxkbcommon>=1.5", "wayland>=1.21"]
+"1.10" = ["wlroots>=0.18,<0.19", "wayland-protocols>=1.24", "libinput>=1.26", "libxkbcommon>=1.5", "wayland>=1.21"]
+
+[source]
+url = "https://github.com/swaywm/sway"
+type = "meson"
+opts = ["-Dman-pages=enabled", "-Dtray=enabled"]
+pkgconfig = ["json-c", "libpcre2-8", "wayland-client", "wayland-cursor", "cairo", "pango", "pangocairo", "libevdev"]
+groups = ["wayland-dev"]

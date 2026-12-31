@@ -1,0 +1,25 @@
+description = "waybar status bar. min 0.10.0: the privacy module (Waybar 0.10.0) [used by sway/template.config:419]"
+min = "0.10.0"
+providers = ["distro", "source"]   # Arch: distro first. Ubuntu overrides to source first (24.04 has 0.9.24)
+# 0.16 logs a timestamped "[info]" line before the version
+check = { cmd = "waybar", version_cmd = "waybar --version", version_regex = '^Waybar v?([0-9][0-9.]*)' }
+# meson puts the user unit in systemd's absolute unit dir (outside our prefix; the engine drops it).
+# Keep it as ~/.local/share/systemd/user/waybar.service, a standard user-unit path, instead.
+stage_hook = '[ ! -f "$BUILD/waybar.service" ] || install -Dm644 "$BUILD/waybar.service" "$DEST/share/systemd/user/waybar.service"'
+
+[source]
+url = "https://github.com/Alexays/Waybar"
+type = "meson"         # tags are bare "0.16.0"
+groups = ["waybar-dev"]
+# Not listed: fmt / spdlog / gtk-layer-shell (Ubuntu uses meson wraps for them; see distros/ubuntu.toml).
+# Privacy is compiled only when pipewire is found. -Dwireplumber=auto: 24.04 only has 0.4.
+pkgconfig = ["gtkmm-3.0>=3.22", "giomm-2.4", "jsoncpp>=1.9.2", "sigc++-2.0", "wayland-client", "wayland-protocols",
+             "gtk+-3.0", "xkbregistry", "libnl-3.0", "libnl-genl-3.0", "libpulse", "libpipewire-0.3", "libmpdclient",
+             "dbusmenu-gtk3-0.4", "libudev", "upower-glib", "playerctl>=2.0"]
+opts = ["-Dpulseaudio=enabled", "-Dpipewire=enabled", "-Ddbusmenu-gtk=enabled", "-Dmpd=enabled", "-Dlibnl=enabled",
+        "-Dlibudev=enabled", "-Dupower_glib=enabled", "-Dmpris=enabled", "-Dlogind=enabled", "-Dwireplumber=auto",
+        "-Dtests=disabled", "-Dcava=disabled", "-Djack=disabled", "-Dsndio=disabled", "-Dgps=disabled",
+        "-Dwwan=disabled", "-Dniri=false", "-Dmango=false", "-Dumbriel=false"]
+# wraps build static libs; without this meson also installs their .a/.pc/headers into opt/waybar,
+# and so into ~/.local/lib/pkgconfig where later builds would find them
+install_opts = ["--skip-subprojects"]

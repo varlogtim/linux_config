@@ -1,0 +1,5 @@
+description = "git (needed to clone anything: bootstrap-tier) [used by nvim/init.template.lua:5]"
+min = "2.30"
+providers = ["distro"]
+quiet = true
+check.cmd = "git"

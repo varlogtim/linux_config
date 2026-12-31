@@ -1,0 +1,4 @@
+description = "PulseAudio/PipeWire volume control GUI (distro-only) [kept by user request]"
+# no min: `pavucontrol --version` needs a display, so any installed copy counts
+providers = ["distro"]
+check.cmd = "pavucontrol"

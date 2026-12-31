@@ -1,0 +1,15 @@
+description = "Go toolchain (official tarball; distro Go is usually too old) [used by lc/deps/juggler.toml:8]"
+min = "1.24"
+providers = ["distro", "binary"]
+quiet = true
+check = { cmd = "go", version_cmd = "go version" }
+stage_hook = 'mkdir -p "$DEST/bin" && for b in go gofmt; do ln -s ../lib/go/bin/$b "$DEST/bin/$b"; done'
+
+[binary]
+url = "https://go.dev/dl/go{version}.linux-{goarch}.tar.gz"
+strip = 1
+into = "lib/go"
+
+[source]                 # not built from source; upstream/tag_prefix feed `lc outdated`
+upstream = "https://github.com/golang/go"
+tag_prefix = "go"

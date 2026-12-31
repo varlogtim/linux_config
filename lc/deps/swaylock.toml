@@ -1,0 +1,14 @@
+description = "swaylock: screen locker (sway config: $mod+Escape -> swaylock -f -c 000000) [used by sway/template.config:119]"
+min = "1.7"          # -f/-c are old; 1.7 = Ubuntu 24.04
+providers = ["distro", "source"]
+check = { cmd = "swaylock", version_cmd = "swaylock --version" }
+# A source build needs /etc/pam.d/swaylock to unlock (root-owned): `lc system-setup` prints the line.
+# The distro package installs that file itself.
+
+[source]
+url = "https://github.com/swaywm/swaylock"
+type = "meson"
+tag_prefix = "v"
+opts = ["-Dpam=enabled", "-Dgdk-pixbuf=enabled"]
+pkgconfig = ["wayland-client>=1.20.0", "wayland-protocols>=1.25", "xkbcommon", "cairo", "gdk-pixbuf-2.0"]
+groups = ["wayland-dev"]

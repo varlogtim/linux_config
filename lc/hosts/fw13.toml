@@ -1,0 +1,8 @@
+[deps.juggler]
+enabled = false
+
+[config]
+juggler = false
+output_name   = "eDP-1"
+output_mode   = "2256x1504@60Hz"
+scale         = "1.0"

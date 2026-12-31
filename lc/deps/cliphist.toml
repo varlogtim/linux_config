@@ -1,0 +1,14 @@
+description = "cliphist: clipboard history (sway: wl-paste --watch cliphist store; $mod+Ctrl+p) [used by sway/template.config:296]"
+providers = ["binary", "distro", "source"]
+check = { cmd = "cliphist", version_cmd = "cliphist version" }
+
+[binary]
+url = "https://github.com/sentriz/cliphist/releases/download/v{version}/v{version}-linux-{goarch}"   # no arm64 asset upstream
+kind = "file"
+bins = ["cliphist"]
+
+[source]
+url = "https://github.com/sentriz/cliphist"
+type = "go"
+tag_prefix = "v"
+opts = ["."]

@@ -1,0 +1,11 @@
+description = "wl-clipboard: wl-copy / wl-paste (sway: clipboard watch for cliphist) [used by sway/template.config:296]"
+providers = ["distro", "source"]
+check = { cmd = "wl-copy", version_cmd = "wl-copy --version" }
+
+[source]
+url = "https://github.com/bugaevc/wl-clipboard"
+type = "meson"
+tag_prefix = "v"
+opts = ["-Dzshcompletiondir=no", "-Dfishcompletiondir=no"]
+pkgconfig = ["wayland-client", "wayland-protocols"]
+groups = ["wayland-dev"]

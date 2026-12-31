@@ -1,0 +1,10 @@
+description = "juggler `jug`: workstreams for sway (your own repo; Go) [used by sway/template.config:391]"
+providers = ["source"]
+check = { cmd = "jug", version_cmd = "jug version", version_regex = '^jug (.+)$' }
+stage_hook = 'install -Dm644 sway/juggler.conf "$DEST/share/juggler/juggler.conf"'
+
+[source]
+url = "https://github.com/varlogtim/juggler"
+type = "go"
+tag_prefix = "v"
+opts = ["./cmd/jug"]
