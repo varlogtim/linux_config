@@ -8,6 +8,30 @@ import config
 from mako.template import Template
 
 
+def lc_args(parser=None):
+    """Added for lc (`cd lc && make configs`): `--out FILE` writes there instead of ./build/, and the
+    CFG_* environment variables set by lc are available. Without --out nothing changes."""
+    import argparse
+    parser = parser or argparse.ArgumentParser(description="Render config template")
+    parser.add_argument('--out', help="write the rendered file here (used by lc); default ./build/")
+    return parser.parse_args()
+
+
+def write_output(path, text):
+    parent = os.path.dirname(os.path.abspath(path))
+    os.makedirs(parent, exist_ok=True)
+    with open(path, "w") as f:
+        f.write(text)
+
+
+def cfg_flag(name, default=True):
+    """CFG_<NAME> from lc: false/0/no/off -> False; unset -> default."""
+    value = os.environ.get("CFG_" + name.upper())
+    if value is None or value == "":
+        return default
+    return value.strip().lower() not in ("false", "0", "no", "off")
+
+
 TEMPLATE_PATH = "./init.template.lua"
 OUTPUT_PATH = "./build/init.lua"
 
@@ -17,8 +41,12 @@ template_vars = {
     "bg_color": config.colors["gr3"],
 }
 
+args = lc_args()
+if args.out:
+    OUTPUT_PATH = args.out
+
 css_template = Template(filename=TEMPLATE_PATH)
 rendered_css = css_template.render(**template_vars)
 
-with open(OUTPUT_PATH, "w") as f:
-    f.write(rendered_css)
+write_output(OUTPUT_PATH, rendered_css)
+

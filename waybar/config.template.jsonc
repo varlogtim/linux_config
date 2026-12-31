@@ -10,7 +10,9 @@
         "sway/workspaces",
         // juggler: the displayed workstream, left-aligned after the
         // workspaces; the mode indicator sits to its right. Click = picker.
+% if juggler:
         "custom/juggler",
+% endif
         "sway/mode",
         "custom/media"
     ],
@@ -65,6 +67,7 @@
     "sway/mode": {
         "format": "<span style=\"italic\">{}</span>"
     },
+% if juggler:
     "custom/juggler": {
         // `jug watch` streams one JSON line per change (sway events + 2s tick).
         // Classes: displayed | empty | noslot, plus "away" when the slot
@@ -78,6 +81,7 @@
         "on-click": "jug pick",
         "on-click-right": "jug toggle"
     },
+% endif
     "tray": {
         "icon-size": 21,
         "spacing": 10
