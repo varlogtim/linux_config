@@ -1,6 +1,6 @@
 -- Bootstrap Lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
     vim.fn.system({
         "git",
         "clone",
@@ -60,7 +60,7 @@ vim.opt.rtp:prepend(lazypath)
     -- Also, <enter> doesn't jump
 
     -- Attempt Symbols Outline ...
-    vim.keymap.set('n', '<leader>o', '<cmd>SymbolsOutline<CR>', { desc = 'Show file outline' })
+    vim.keymap.set('n', '<leader>o', '<cmd>Outline<CR>', { desc = 'Show file outline' })
     -- This works, but lists all symbols.
     -- Need a way to filter types or something...
     -- Also, would be cool if it was more of a tree.
@@ -110,7 +110,9 @@ require("lazy").setup({
     { "neovim/nvim-lspconfig" },
 
     -- Symbol Tree
-    { "simrat39/symbols-outline.nvim", config = function() require("symbols-outline").setup() end },
+    -- symbols-outline.nvim is archived and calls vim.lsp.buf_get_clients, removed in Neovim 0.11+;
+    -- outline.nvim is its maintained successor.
+    { "hedyhli/outline.nvim", cmd = { "Outline", "OutlineOpen" }, config = function() require("outline").setup() end },
 
     -- Autocompletion
     {
@@ -311,12 +313,12 @@ require("lazy").setup({
         end,
     })
 
-    vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(
-        vim.lsp.handlers.signature_help, {
-          border = "rounded",
-          focusable = false,
-        }
-    )
+    -- vim.lsp.with() was removed in Neovim 0.12. Wrap signature_help so it keeps the rounded, unfocusable
+    -- float (opts passed by a caller still win).
+    local signature_help = vim.lsp.buf.signature_help
+    vim.lsp.buf.signature_help = function(opts)
+        return signature_help(vim.tbl_extend("force", { border = "rounded", focusable = false }, opts or {}))
+    end
 
     -- Enable them all (this sets up FileType autocommands to start when you open matching files)
     vim.lsp.enable({'pyright', 'gopls', 'ts_ls'})

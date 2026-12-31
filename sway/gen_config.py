@@ -9,26 +9,53 @@ import config
 from mako.template import Template
 
 
+def lc_args(parser=None):
+    """Added for lc (`cd lc && make configs`): `--out FILE` writes there instead of ./build/, and the
+    CFG_* environment variables set by lc are available. Without --out nothing changes."""
+    import argparse
+    parser = parser or argparse.ArgumentParser(description="Render config template")
+    parser.add_argument('--out', help="write the rendered file here (used by lc); default ./build/")
+    return parser.parse_args()
+
+
+def write_output(path, text):
+    parent = os.path.dirname(os.path.abspath(path))
+    os.makedirs(parent, exist_ok=True)
+    with open(path, "w") as f:
+        f.write(text)
+
+
+def cfg_flag(name, default=True):
+    """CFG_<NAME> from lc: false/0/no/off -> False; unset -> default."""
+    value = os.environ.get("CFG_" + name.upper())
+    if value is None or value == "":
+        return default
+    return value.strip().lower() not in ("false", "0", "no", "off")
+
+
 TEMPLATE_PATH = "./template.config"
 OUTPUT_PATH = "./build/config"
 
 parser = argparse.ArgumentParser(description="Render config template")
 parser.add_argument(
     '--screenshot-dir',
-    required=True,
+    default=os.environ.get("CFG_SCREENSHOT_DIR", os.path.expanduser("~/screenshots")),  # lc passes no arguments
     help="Path to the screenshot directory (will be passed to template as 'screenshot_dir')"
 )
 
-args = parser.parse_args()
+args = lc_args(parser)
+if args.out:
+    OUTPUT_PATH = args.out
 
 # keys cannot have hyphen(-) in them.
 template_vars = {
     "bg_color": config.colors["gr3"],
     "screenshot_dir": args.screenshot_dir,
+    "juggler": cfg_flag("juggler"),  # lc: [config] juggler = false leaves the juggler include out
 }
 
 css_template = Template(filename=TEMPLATE_PATH)
 rendered_css = css_template.render(**template_vars)
 
-with open(OUTPUT_PATH, "w") as f:
-    f.write(rendered_css)
+write_output(OUTPUT_PATH, rendered_css)
+
