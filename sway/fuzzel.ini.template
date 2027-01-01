@@ -2,6 +2,8 @@
 width=80
 lines=25
 font=Hack Nerd Font:size=18
+# Size the font by the output's scale factor, not its physical DPI.
+dpi-aware=no
 horizontal-pad=10
 vertical-pad=10
 inner-pad=8
