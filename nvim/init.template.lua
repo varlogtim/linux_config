@@ -124,10 +124,22 @@ require("lazy").setup({
         },
     },
 
-    -- Syntax highlighting
+    -- Syntax highlighting (nvim-treesitter main branch API)
     {
         "nvim-treesitter/nvim-treesitter",
+        branch = "main",
+        lazy = false,
         build = ":TSUpdate",
+        config = function()
+            require("nvim-treesitter").setup({})
+            require("nvim-treesitter").install({ "python", "go", "typescript", "javascript", "tsx", "lua" })
+            vim.api.nvim_create_autocmd("FileType", {
+                pattern = { "python", "go", "typescript", "javascript", "typescriptreact", "lua" },
+                callback = function(args)
+                    pcall(vim.treesitter.start, args.buf)
+                end,
+            })
+        end,
     },
 
     -- Enhanced LSP UI
@@ -271,7 +283,7 @@ require("lazy").setup({
     -- TODO: Errors are indicated, but not displayed.
 
     vim.lsp.config('pyright', {
-        cmd = { 'pyright' },  -- assuming it's in PATH; add full path if needed
+        cmd = { 'pyright-langserver', '--stdio' },  -- assuming it's in PATH; add full path if needed
         filetypes = { 'python' },
         root_dir = vim.fs.root(0, { 'pyproject.toml', 'setup.py', 'requirements.txt', '.git' }),
         settings = {
