@@ -9,7 +9,7 @@ pam_dir = "/etc/pam.d"
 display_manager = "gdm3"        # Ubuntu desktop's graphical login; `lc login-tty DISABLE_DM=1` disables it
 
 [bootstrap]
-base = ["core", "toolchain", "build-systems", "scripting"]
+base = ["core", "toolchain", "build-systems", "scripting", "system-runtime"]
 
 [bootstrap.groups]
 core = ["git", "curl", "tar", "unzip", "xz-utils", "zstd", "gzip", "rsync"]

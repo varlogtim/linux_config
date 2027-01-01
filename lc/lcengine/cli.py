@@ -152,14 +152,14 @@ def run(e: Engine, command: str, names: list[str], opts: list[str]) -> int | Non
         case "system-setup" | "system-setup-print":
             e.system_setup(names, print_only=command == "system-setup-print" or "--print" in opts)
         case "env":
-            write_env(e.paths, e.distro.system_libexec)
+            write_env(e.paths, e.distro.system_libexec, dry_run=e.flags.dry_run)
         case "configs" | "config-status":
             facts = {"LOCAL": str(e.paths.local), "HOST": e.host, "DISTRO": e.distro.id,
                      "CONFIG_HOME": str(e.paths.config_home), "PORTAL_LIBEXEC": e.distro.system_libexec}
             cfg = Configs(e.root, e.config_source_root(), e.paths, e.settings.config, facts)
             if command == "configs":
-                write_env(e.paths, e.distro.system_libexec)
-                cfg.apply(names)
+                write_env(e.paths, e.distro.system_libexec, dry_run=e.flags.dry_run)
+                cfg.apply(names, dry_run=e.flags.dry_run)
             else:
                 cfg.status()
         case "list":

@@ -78,6 +78,20 @@ class RepoTests(unittest.TestCase):
         rc, out = self.cli("dep", "juggler", "FORCE=1", "DRY_RUN=1")
         self.assertNotIn("is disabled", out)
 
+    def test_env_and_configs_dry_run_write_nothing(self):
+        src = self.sb.dir / "cfgsrc/one"
+        src.mkdir(parents=True)
+        (src / "file.txt").write_text("x")
+        rc, out = self.cli("env", "DRY_RUN=1")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("would write", out)
+        self.assertFalse((self.sb.home / ".config/linux_config/env.sh").exists())
+        rc, out = self.cli("configs", f"CONFIG_SRC={self.sb.dir}/cfgsrc", "DRY_RUN=1")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("would link", out)
+        self.assertFalse((self.sb.home / ".config/one/file.txt").exists())
+        self.assertFalse((self.sb.home / ".config/linux_config/env.sh").exists())
+
     def test_list_works_on_an_unknown_distro(self):
         for args in (["list"], ["list", "--groups"]):
             rc, out = self.raw(*args, "DISTRO=plan9")

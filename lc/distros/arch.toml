@@ -9,7 +9,7 @@ display_manager = ""            # none by default on Arch (set e.g. "sddm" if yo
 pam_dir = "/etc/pam.d"
 
 [bootstrap]
-base = ["core", "toolchain", "build-systems", "scripting"]
+base = ["core", "toolchain", "build-systems", "scripting", "system-runtime"]
 
 [bootstrap.groups]
 core = ["git", "curl", "tar", "unzip", "xz", "zstd", "gzip", "rsync", "which"]
