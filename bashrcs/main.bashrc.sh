@@ -1,3 +1,32 @@
+##########################################
+# PATH first
+#
+# Every PATH change lives here, before anything else in this file runs, so later
+# `command -v` checks (lsd, direnv, ...) see tools installed in ~/.local/bin by lc,
+# ~/bin, Go and Krew. Each directory is prepended only once, so nested shells don't
+# grow PATH. Listed lowest to highest precedence (the last one wins); the resulting
+# order is the same as before the move.
+path_prepend() {
+    case ":$PATH:" in
+        *":$1:"*) ;;
+        *) PATH="$1${PATH:+:$PATH}" ;;
+    esac
+}
+
+# Golang
+# curl -LO https://go.dev/dl/go1.24.1.linux-amd64.tar.gz
+export GOROOT="$HOME/tmp/golang/go-1.24.1"
+export GOPATH="$HOME/tmp/golang/go_roots/go-1.24.1"
+path_prepend "$GOROOT/bin"
+path_prepend "$GOPATH/bin"
+
+path_prepend "$HOME/bin"
+path_prepend "/usr/lib/jvm/java-11-openjdk/bin"   # Java
+path_prepend "$HOME/.local/bin"                   # lc-managed apps (lsd, direnv, fzf, ...)
+path_prepend "${KREW_ROOT:-$HOME/.krew}/bin"      # Krew (kubectl plugins)
+export PATH
+unset -f path_prepend
+
 # Emacs mode
 set -o emacs
 
@@ -104,7 +133,8 @@ update_title() {
 }
 
 prompt_wrapper() {
-    _direnv_hook
+    # Only defined when direnv was found above; skip it on machines without direnv.
+    declare -F _direnv_hook >/dev/null && _direnv_hook
     update_title
     date -R
     echo
@@ -129,19 +159,8 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-# Golang
-# curl -LO https://go.dev/dl/go1.24.1.linux-amd64.tar.gz
-export GOROOT="$HOME/tmp/golang/go-1.24.1"
-export GOPATH="$HOME/tmp/golang/go_roots/go-1.24.1"
-export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
-
-# Java
-export PATH=$HOME/bin:$PATH
-export PATH=/usr/lib/jvm/java-11-openjdk/bin/:$PATH
-export PATH=$HOME/.local/bin:$PATH
-
-# Krew (kubectl plugins)
-export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
+# Golang, Java, ~/.local/bin and Krew PATH entries moved to the top of this file
+# (see "PATH first"), so every `command -v` check sees them.
 
 ##########################################
 # Extended Bashrcs:
