@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .log import ok
+from .log import ok, say
 from .store import Paths
 
 ENV_SH = """\
@@ -42,17 +42,22 @@ dbus-update-activation-environment --systemd $VARS 2>/dev/null || true
 """
 
 
-def write(paths: Paths, system_libexec: str) -> list[Path]:
+def write(paths: Paths, system_libexec: str, *, dry_run: bool = False) -> list[Path]:
     home = Path.home()
     lc_dir = paths.config_home / "linux_config"
     envd = paths.config_home / "environment.d"
-    lc_dir.mkdir(parents=True, exist_ok=True)
-    envd.mkdir(parents=True, exist_ok=True)
     files = {
         lc_dir / "env.sh": ENV_SH.format(local=paths.local, libexec=system_libexec),
         envd / "50-linux_config.conf": ENVIRONMENT_D.format(local=paths.local, home=home),
         lc_dir / "import-env.sh": IMPORT_ENV,
     }
+    if dry_run:
+        for path in files:
+            say(f"would write {path}")
+        say("DRY_RUN=1: nothing was changed")
+        return list(files)
+    lc_dir.mkdir(parents=True, exist_ok=True)
+    envd.mkdir(parents=True, exist_ok=True)
     for path, text in files.items():
         path.write_text(text)
     (lc_dir / "import-env.sh").chmod(0o755)

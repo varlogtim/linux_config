@@ -27,11 +27,16 @@ from .tomlfile import check_keys, load
 KINDS = {"gen", "link"}
 
 
-def _place_link(target: Path, dest: Path) -> None:
-    dest.parent.mkdir(parents=True, exist_ok=True)
+def _place_link(target: Path, dest: Path, *, dry_run: bool = False) -> None:
     if dest.is_symlink() and os.readlink(dest) == str(target):
         say(f"unchanged  {dest}")
         return
+    if dry_run:
+        if dest.exists() or dest.is_symlink():
+            warn(f"would back up existing {dest}")
+        say(f"would link {dest} -> {target}")
+        return
+    dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() or dest.is_symlink():
         backup = dest.with_name(f"{dest.name}.lc-bak.{time.strftime('%Y%m%d%H%M%S')}")
         dest.rename(backup)
@@ -59,7 +64,7 @@ class Configs:
             return Path.home() / dest[2:]
         return Path(dest) if dest.startswith("/") else self.paths.config_home / dest
 
-    def apply(self, names: list[str]) -> None:
+    def apply(self, names: list[str], *, dry_run: bool = False) -> None:
         wanted = names or list(self.entries)
         for name in wanted:
             if name not in self.entries:
@@ -75,15 +80,22 @@ class Configs:
             for f in self.entries[name]:
                 src, dest = self.source_root / f["src"], self._dest(f["dest"])
                 if f["kind"] == "link":
-                    _place_link(src, dest)
+                    _place_link(src, dest, dry_run=dry_run)
                     continue
                 out = self.paths.state / "rendered" / f["dest"].removeprefix("~").lstrip("/")
+                if dry_run:
+                    say(f"would render {f['src']} -> {out}")
+                    _place_link(out, dest, dry_run=True)
+                    continue
                 out.parent.mkdir(parents=True, exist_ok=True)
                 run = subprocess.run([sys.executable, str(src), "--out", str(out)], cwd=src.parent, env=self.env)
                 if run.returncode != 0:
                     raise LcError(f"config {name}: {f['src']} failed")
                 _place_link(out, dest)
-            ok(f"config {name}")
+            if not dry_run:
+                ok(f"config {name}")
+        if dry_run:
+            say("DRY_RUN=1: nothing was changed")
 
     def status(self) -> None:
         for files in self.entries.values():
