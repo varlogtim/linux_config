@@ -37,3 +37,10 @@ def write_output(path, text):
     os.makedirs(parent, exist_ok=True)
     with open(path, "w") as f:
         f.write(text)
+
+
+def render(template_path, out_path, **template_vars):
+    """Render a Mako template file with template_vars and write it to out_path."""
+    from mako.template import Template
+    rendered = Template(filename=template_path).render(**template_vars)
+    write_output(out_path, rendered)
