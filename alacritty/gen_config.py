@@ -5,31 +5,8 @@ import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 import config
+from gen_helpers import lc_args, write_output
 from mako.template import Template
-
-
-def lc_args(parser=None):
-    """Added for lc (`cd lc && make configs`): `--out FILE` writes there instead of ./build/, and the
-    CFG_* environment variables set by lc are available. Without --out nothing changes."""
-    import argparse
-    parser = parser or argparse.ArgumentParser(description="Render config template")
-    parser.add_argument('--out', help="write the rendered file here (used by lc); default ./build/")
-    return parser.parse_args()
-
-
-def write_output(path, text):
-    parent = os.path.dirname(os.path.abspath(path))
-    os.makedirs(parent, exist_ok=True)
-    with open(path, "w") as f:
-        f.write(text)
-
-
-def cfg_flag(name, default=True):
-    """CFG_<NAME> from lc: false/0/no/off -> False; unset -> default."""
-    value = os.environ.get("CFG_" + name.upper())
-    if value is None or value == "":
-        return default
-    return value.strip().lower() not in ("false", "0", "no", "off")
 
 
 TEMPLATE_PATH = "./alacritty.template.toml"
