@@ -2,10 +2,7 @@
 #
 # Set my global git config options (~/.gitconfig).
 #
-# Run once per machine (and again after editing this file). These used to run
-# from bashrcs/main.bashrc.sh on every shell start, which rewrote ~/.gitconfig
-# each time and spammed "error: key does not contain a section: alias" because
-# of a missing dot in "alias.lg-tag".
+# Run once per machine and after editing this file.
 #
 # Usage: tools/git_set_global_config.sh
 set -euo pipefail

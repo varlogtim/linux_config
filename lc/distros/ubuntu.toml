@@ -70,7 +70,7 @@ libinput = "libinput-dev"
 libxkbcommon = "libxkbcommon-dev"
 libdrm = "libdrm-dev"
 pixman = "libpixman-1-dev"
-# desktop apps (lc new, reviewed 2026-12-08)
+# Desktop applications.
 vala = "valac"
 sassc = "sassc"
 blueprint-compiler = "blueprint-compiler"
@@ -101,7 +101,7 @@ source.extra_opts = ["--force-fallback-for=fmt,spdlog,gtk-layer-shell"]
 [deps.swaync]
 providers = ["distro"]
 
-# The Wayland decision: one switch, three profiles (PROFILE_wayland=current on the command line, or [profile] in a host).
+# Sway/wlroots profiles (PROFILE_wayland=current on the command line, or [profile] in a host file).
 #   distro   Ubuntu's own sway (1.9 on 24.04)
 #   current  build the pinned sway + wlroots; on 24.04 this also builds 6 libraries (only those below a dependant's needs)
 #   old      sway 1.10.1 + wlroots 0.18.2
@@ -134,9 +134,7 @@ docker = """
 # docker: start the daemon and let your user talk to it (log out and back in afterwards)
 sudo systemctl enable --now docker
 sudo usermod -aG docker $USER"""
-# TODO(firefox): tab unloading is one pref, browser.tabs.unloadOnLowMemory = true. It is per
-# profile, so it belongs in a user.js linked into every profile in profiles.ini (snap Firefox
-# keeps them under ~/snap/firefox/common/.mozilla/firefox/), not here. Not done yet.
+# TODO: enable Firefox tab unloading (browser.tabs.unloadOnLowMemory = true) through a user.js in each profile listed in profiles.ini.
 chrome-memory-saver = """
 # Chrome/Chromium Memory Saver on, at Maximum savings (chrome/policies/memory-saver.json).
 # A managed policy, so it covers every profile and Chrome shows "Managed by your organization".

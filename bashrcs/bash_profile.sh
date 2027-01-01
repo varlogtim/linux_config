@@ -1,15 +1,12 @@
 # ~/.bash_profile: read by bash login shells only (the TTY login, `ssh`, `bash -l`).
 # Placed by `make -C lc configs` (configs.toml [configs.bash]).
 #
-# Sway is started from the TTY login shell, and login shells do not read ~/.bashrc.
-# Without this file sway only had the system PATH from /etc/profile, so anything it
-# launched from ~/.local/bin (cliphist for the clipboard history, director, jug, ...)
-# silently failed with "command not found".
+# Sets the session environment before Sway starts, so Sway and the programs it
+# launches find ~/.local/bin (cliphist, etc.).
 #
-# This file only sets the session environment (session_env.sh). It deliberately does
-# NOT source ~/.bashrc: the TTY is the rescue console when sway does not start, and an
-# interactive-shell setting that errors, exits or hangs must not break it. Aliases and
-# the prompt come from ~/.bashrc in every terminal opened inside sway.
+# Only environment variables are loaded here (session_env.sh); ~/.bashrc is not
+# sourced so interactive-shell settings cannot affect the TTY login console.
+# Aliases and the prompt come from ~/.bashrc in interactive terminals.
 #
 # Note: while this file exists bash ignores ~/.profile.
 

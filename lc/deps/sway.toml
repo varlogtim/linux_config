@@ -1,5 +1,5 @@
 description = "sway: i3-compatible Wayland compositor [used by sway_start.sh:6]"
-min = "1.9"          # the repo's sway config validates on 1.9 (`sway -C` on Ubuntu 24.04, 2026-12-05)
+min = "1.9"          # Minimum Sway version supported by this config; Ubuntu 24.04 ships 1.9.
 providers = ["distro", "source"]    # per-distro order lives in distros/<id>.toml
 check = { cmd = "sway", version_cmd = "sway --version" }
 # sway links these; wlroots is the one that matters (sway's meson.build pins it to a minor series)

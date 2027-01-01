@@ -7,8 +7,8 @@ requires = ["wayland", "wayland-protocols", "libdrm", "libxkbcommon", "pixman", 
 # the pkg-config module name carries the API version, so it follows the pin
 check.pkgconfig = ["wlroots-{majmin}", "wlroots"]
 
-# From wlroots' meson.build at 0.18.2 / 0.19.2 / 0.20.2. libinput is raised from its floor (1.19) to 1.26 on
-# purpose: sway needs 1.26, and one process must not mix two libinputs.
+# From wlroots' meson.build at 0.18.2 / 0.19.2 / 0.20.2. libinput must be at least 1.26 for Sway,
+# so one process never loads two libinput versions.
 [needs]
 "0.20" = ["wayland>=1.24.0", "wayland-protocols>=1.47", "libdrm>=2.4.129", "libxkbcommon>=1.8.0", "pixman>=0.43", "libinput>=1.26"]
 "0.19" = ["wayland>=1.23.1", "wayland-protocols>=1.41", "libdrm>=2.4.122", "pixman>=0.43", "libinput>=1.26"]

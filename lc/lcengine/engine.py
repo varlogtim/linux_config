@@ -1,6 +1,6 @@
 """The engine: detect, accept-or-provide, build, activate. No distro or app names appear here.
 
-Rules the user chose (and the tests hold us to):
+Invariants checked by the tests:
   * an installed copy at or above MIN is accepted from anywhere, with a WARN naming where it came from;
   * `build` never changes the active version; `install` and `use` do; `dep` activates only if nothing is active;
   * `uninstall` refuses while an installed dependant was built against that version;

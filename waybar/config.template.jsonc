@@ -21,7 +21,7 @@
         "custom/director",
         "battery",  // hides itself on machines without a battery
         "clock",
-        "privacy",  // not sure what this does. I think this is whether they are accessing my video/microphone.
+        "privacy",  // Shows when the microphone, camera, or screen is being captured.
         "tray"
     ],
     // Modules configuration

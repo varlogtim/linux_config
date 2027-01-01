@@ -11,7 +11,7 @@ Every layer may contain the same tables, so "where does this value come from" ha
     [settings]       local_mirror = "/srv/mirror"
     [config]         knobs for config generators, e.g. output_mode = "2560x1600@165Hz" (-> CFG_OUTPUT_MODE)
 
-Command-line assignments keep the make-era names: SWAY_VERSION=1.11 PROVIDERS_sway="source distro"
+Supported command-line assignments: SWAY_VERSION=1.11 PROVIDERS_sway="source distro"
 MIN_sway=1.9 PROFILE_wayland=current LOCAL_MIRROR=dir, plus the flags in `Flags`.
 """
 from __future__ import annotations

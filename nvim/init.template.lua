@@ -51,25 +51,13 @@ vim.opt.rtp:prepend(lazypath)
     vim.g.mapleader = " "
     vim.g.maplocalleader = " "
 
-    --
-    -- List Function, Class and Methods in file
-    --
-    -- Attempt with Lspsaga...
-    --vim.keymap.set('n', '<leader>o', '<cmd>Lspsaga outline<CR>', { desc = 'Show file outline' })
-    -- Issues: lists all symbols, not just functions, classes and methods.
-    -- Also, <enter> doesn't jump
-
-    -- Attempt Symbols Outline ...
+    -- Show a symbol outline for the current file.
     vim.keymap.set('n', '<leader>o', '<cmd>Outline<CR>', { desc = 'Show file outline' })
-    -- This works, but lists all symbols.
-    -- Need a way to filter types or something...
-    -- Also, would be cool if it was more of a tree.
 
     --
     -- Goto Definition
     --
     vim.keymap.set('n', '<leader>d', '<cmd>Lspsaga goto_definition<CR>', { desc = 'Go to Definition' })
-    -- Holy smokes, this works so well...
 
 
     --
@@ -109,9 +97,7 @@ require("lazy").setup({
     -- LSP core
     { "neovim/nvim-lspconfig" },
 
-    -- Symbol Tree
-    -- symbols-outline.nvim is archived and calls vim.lsp.buf_get_clients, removed in Neovim 0.11+;
-    -- outline.nvim is its maintained successor.
+    -- Show a symbol outline for the current file.
     { "hedyhli/outline.nvim", cmd = { "Outline", "OutlineOpen" }, config = function() require("outline").setup() end },
 
     -- Autocompletion
@@ -308,10 +294,9 @@ require("lazy").setup({
                 -- your extra settings if any
             },
         },
-        -- on_attach moved here (or use LspAttach autocmd globally)
+        -- Enable formatting for Go.
         on_attach = function(client, bufnr)
             client.server_capabilities.documentFormattingProvider = true
-            -- add any other on_attach stuff (keymaps, etc.)
         end,
     })
 
@@ -461,20 +446,10 @@ local gitsigns = require("gitsigns")
 -- A "hunk" is a contiguous block of change in a file.
 -- OK, the set({"n", "v"}, ...) is Normal and Visual mode.
 vim.keymap.set({"n", "v"}, "<C-s>", gitsigns.stage_hunk, { desc = "Stage hunk" }) -- git add hunk
-vim.keymap.set({"n", "v"}, "<leader>hr", gitsigns.reset_hunk, { desc = "Reset hunk" }) -- git restore --staged hunk
+vim.keymap.set({"n", "v"}, "<leader>hr", gitsigns.reset_hunk, { desc = "Reset hunk" }) -- Revert unstaged changes in the current hunk.
 vim.keymap.set({"n", "v"}, "<leader>hu", gitsigns.undo_stage_hunk, { desc = "Unstage hunk" })
 vim.keymap.set({"n", "v"}, "<leader>hp", gitsigns.preview_hunk, { desc = "Preview hunk" }) -- show the changes in a floating window.
 vim.keymap.set({"n", "v"}, "<leader>hb", function() gitsigns.blame_line({ full = true }) end, { desc = "Blame line" }) -- show git blame
--- so... the UX here for refactor of a local function signature:
--- 1. Make some change to the function signature.
--- 2. Find references in file, change sig there.
--- 3. Repeat.
--- 4. Now I can use ctrl+j and ctrl+k to navigate around and see my changes.
--- 5. I can use space+hd, and see a diff.
--- 6. Now I can use ctrl+j and ctrl+s, to stage that hunk.
--- 7. repeat.
--- 8. Oops, I messed up, now I can space+hu, to undo the stage. (actually, just staging again seems to unstage... don't really understand")
--- 9. Shoot, I don't even wanna do any of this ... space+hr, reset hunk.
 
 --
 -- Git diff
@@ -583,16 +558,6 @@ require("lualine").setup({
     inactive_winbar = {},
     extensions = {},
 })
--- require("lualine").setup({
---   options = {
---     theme = "auto",
---     icons_enabled = true,
---   },
---   sections = {
---     lualine_c = { { "diagnostics", sources = { "nvim_lsp" } } },
---     lualine_x = { { "filetype", icon_only = true } },
---   },
--- })
 
 -- Colorscheme. Must be at the end.
 vim.cmd.colorscheme('${theme_name}')

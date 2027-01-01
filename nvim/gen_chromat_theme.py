@@ -1,7 +1,7 @@
 import os
 import sys
 
-# Hack to access config
+# Make shared modules in the repository root importable.
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 import config

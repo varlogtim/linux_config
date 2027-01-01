@@ -1,4 +1,4 @@
-# Thin compatibility wrapper: `make dep-sway SWAY_VERSION=1.11` runs `./lc dep sway SWAY_VERSION=1.11`.
+# Make wrapper for lc commands: `make dep-sway SWAY_VERSION=1.11` runs `./lc dep sway SWAY_VERSION=1.11`.
 # All logic lives in ./lc (Python, standard library only).
 SHELL := /bin/bash
 LC    := $(patsubst %/,%,$(dir $(abspath $(firstword $(MAKEFILE_LIST)))))/lc

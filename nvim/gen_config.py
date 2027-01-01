@@ -1,7 +1,7 @@
 import os
 import sys
 
-# Hack to access config
+# Make shared modules in the repository root importable.
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 import config
@@ -14,7 +14,7 @@ OUTPUT_PATH = "./build/init.lua"
 
 # keys cannot have hyphen(-) in them.
 template_vars = {
-    "theme_name": "chromat",  # Hardcoded in makefile.
+    "theme_name": "chromat",  # Matches the installed theme at nvim/colors/chromat.lua.
     "bg_color": config.colors["gr3"],
 }
 

@@ -2,7 +2,7 @@
 
 [distro]
 package_manager = "pacman"      # adapter in lcengine/distro.py: candidate = pacman -Si, owner = pacman -Qqo
-install = ["sudo", "pacman", "-Sy", "--needed", "--noconfirm"]   # -y refreshes the package database first (user decision 2026-12-20)
+install = ["sudo", "pacman", "-Sy", "--needed", "--noconfirm"]   # -y refreshes the package database first so stale package URLs don't fail with 404s.
 fallback_same_name = true       # an unmapped dep tries a package of the same name (Arch names are mostly generic)
 system_libexec = "/usr/lib"     # xdg-desktop-portal lives in /usr/lib on Arch
 display_manager = ""            # none by default on Arch (set e.g. "sddm" if you installed one)
@@ -25,7 +25,7 @@ libinput-build-libs = ["libevdev", "mtdev", "systemd-libs"]
 gtk-dev = ["gtkmm3", "gtk3", "gtk-layer-shell", "jsoncpp", "libsigc++", "libdbusmenu-gtk3", "libnl", "libpulse",
            "playerctl", "libmpdclient", "upower", "wireplumber", "json-glib", "libhandy", "vala", "sassc",
            "gobject-introspection", "fmt", "spdlog"]
-# glib2-devel: gdbus-codegen (split out of glib2 on Arch; the build failed without it)
+# glib2-devel provides gdbus-codegen, needed to build Waybar.
 waybar-dev = ["gtkmm3", "glibmm", "gtk3", "jsoncpp", "libsigc++", "libdbusmenu-gtk3", "libnl", "libpulse", "pipewire",
               "playerctl", "libmpdclient", "upower", "libxkbcommon", "wayland", "wayland-protocols", "systemd-libs",
               "glib2-devel", "fmt", "spdlog", "gtk-layer-shell"]
@@ -61,13 +61,13 @@ cliphist = "cliphist"
 brightnessctl = "brightnessctl"
 direnv = "direnv"
 lsd = "lsd"
-# desktop apps (lc new, reviewed 2026-12-08)
+# Desktop applications.
 vala = "vala"
 swaync = "swaync"
 pactl = "libpulse"
 notify-send = "libnotify"
 
-# rolling distro: distro first for everything that has a package (the recipes' defaults already say so)
+# Arch packages are usually current, so the recipes prefer distribution packages.
 [system_setup]
 swaylock-pam = """
 # swaylock cannot unlock the screen without a PAM service file (root-owned):
@@ -79,9 +79,7 @@ docker = """
 # docker: start the daemon and let your user talk to it (log out and back in afterwards)
 sudo systemctl enable --now docker
 sudo usermod -aG docker $USER"""
-# TODO(firefox): tab unloading is one pref, browser.tabs.unloadOnLowMemory = true. It is per
-# profile, so it belongs in a user.js linked into every profile in profiles.ini (snap Firefox
-# keeps them under ~/snap/firefox/common/.mozilla/firefox/), not here. Not done yet.
+# TODO: enable Firefox tab unloading (browser.tabs.unloadOnLowMemory = true) through a user.js in each profile listed in profiles.ini.
 chrome-memory-saver = """
 # Chrome/Chromium Memory Saver on, at Maximum savings (chrome/policies/memory-saver.json).
 # A managed policy, so it covers every profile and Chrome shows "Managed by your organization".

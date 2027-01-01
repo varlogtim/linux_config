@@ -35,7 +35,7 @@ thin wrapper: `make dep-sway` runs `./lc dep sway`.
 
 ```
 lc                    entry point (checks the Python version)
-Makefile              compatibility wrapper: make <cmd>-<name> VAR=... -> ./lc <cmd> <name> VAR=...
+Makefile              Make wrapper for lc commands: make <cmd>-<name> VAR=... -> ./lc <cmd> <name> VAR=...
 lcengine/             the engine (no app or distro names in here)
   cli.py              commands and NAME=VALUE words
   engine.py           detect / accept-or-provide / build / install / use / reports
@@ -100,7 +100,7 @@ Will become active (linked into ~/.local):
 Install the packages above, then do the rest? [y/N] FAIL cancelled (YES=1 skips the question)
 ```
 
-Settings on the command line keep the make-era names: `SWAY_VERSION=1.11`, `PROVIDERS_sway="source distro"`,
+Supported command-line assignments: `SWAY_VERSION=1.11`, `PROVIDERS_sway="source distro"`,
 `MIN_sway=1.9`, `PROFILE_wayland=current`, `LOCAL_MIRROR=dir`, `CONFIG_SRC=dir`, `SKIP='dep ...'`, plus `REBUILD=1 FORCE=1 STRICT=1 YES=1 HOST= DISTRO=`.
 A misspelled word is an error. `make` accepts the same words: `make dep-sway SWAY_VERSION=1.11`.
 

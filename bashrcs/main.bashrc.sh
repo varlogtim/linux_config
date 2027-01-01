@@ -37,8 +37,6 @@ alias wlc='wl-copy'
 
 # TODO:
 # - Break specific components out into separate bashrc files and/or functions.
-# - Create a script which populates direnv files with specific versions of utils.
-#   (done for python: pyvenv.bashrc.sh / $PY_VENVS; still TODO for go/node/java)
 
 
 ##########################################
@@ -54,16 +52,8 @@ fi
 ### Bash History
 HISTSIZE=100  # commands in memory
 HISTFILESIZE=100000  # commands in history file.
-# NOTE: fzf searches the history file, so no need to increase in memory histsize.
-shopt -s histappend  # append to HISTFILE instead of overwriting.
-# Hack to merge history across terminals.
-# NOTE: a command has to be run in the terminal in order for them to sync.
-#
-# I actually don't like this ... I need to think of something else...
-# I get value out of having separate histories in my bash sessions.
-# The real reason why I wanted these merged is to search command history from +1days ago.
-# I think that I can solve this problem a different way.
-# PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
+# Each terminal keeps its own in-memory history; fzf searches the shared history file.
+shopt -s histappend
 
 ### Fuzzy Finder
 # TODO: clean this up
@@ -93,13 +83,10 @@ if [ -x "$(command -v direnv)" ]; then
     eval "$(direnv hook bash)"  # hack to only eval the _direnv_hook() functions
 fi
 
-### Title and direnv hook reset.
-# There is an issue with a semi colon being printed trying to single line multiple PROMPT_COMMAND functions.
-# Therefore, we need to make a single function.
-# This sets %title (the raw window title). Sway title_format (see
-# title.bashrc.sh / the `wt` command) then prepends any workstream label.
-# NOTE: use printf + a bare BEL (\007). The old form "\0007;" printed a stray
-# ';' into the title, which then leaked into Sway's %title.
+### Title and direnv hook
+# PROMPT_COMMAND uses a single function to run both tasks.
+# Sets %title (the raw window title); Sway title_format (see title.bashrc.sh / `wt`)
+# prepends any workstream label. Terminate the terminal title sequence with BEL.
 update_title() {
     printf '\033]0;%s@%s:%s\007' "${USER}" "${HOSTNAME}" "${PWD}"
 }
@@ -120,10 +107,6 @@ PROMPT_COMMAND=prompt_wrapper
 ##########################################
 # Global Language Paths
 #
-# TODO: 
-#  - setup direnvs for each, where appropriate.
-#  - create well-named symlinks, i.e., global -> somever
-#
 
 # NVM for Node.js
 # https://github.com/nvm-sh/nvm
@@ -131,8 +114,6 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-# Golang, Java, ~/.local/bin and Krew PATH entries live in session_env.sh
-# (read at the top of this file).
 
 ##########################################
 # Extended Bashrcs:
