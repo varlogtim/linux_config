@@ -11,7 +11,7 @@ elsewhere. Nothing in the repo's own Makefile or per-directory Makefiles is chan
 tar xzf linux_config_merged.tar.gz && cd linux_config/lc
 make bootstrap                 # base build tools + missing distro packages (asks first)
 make deps                      # every dep, dependencies first (plan, then asks)
-make configs                   # generate and link the configs into ~/.config
+make configs                   # generate and link the configs into ~/.config (and ~/.bashrc, ~/.bash_profile)
 sway -C -c ~/.config/sway/config   # check the generated sway config
 ```
 
