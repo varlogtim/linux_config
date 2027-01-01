@@ -1,4 +1,4 @@
-description = "pixman (wlroots 0.19/0.20 need >= 0.43) [used by lc/deps/wlroots.toml:6]"
+description = "pixman (wlroots 0.19/0.20 need >= 0.43) [used by lc/deps/wlroots.toml]"
 min = "0.42"
 providers = ["distro", "source"]
 quiet = true

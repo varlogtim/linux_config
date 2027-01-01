@@ -1,4 +1,4 @@
-description = "build tool: ninja (distro-only) [used by lc/lcengine/builders.py:17]"
+description = "build tool: ninja (distro-only) [used by lc/lcengine/builders.py]"
 min = "1.10"
 providers = ["distro"]
 quiet = true

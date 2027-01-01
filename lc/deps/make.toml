@@ -1,4 +1,4 @@
-description = "build tool: make (distro-only) [used by lc/lcengine/builders.py:22]"
+description = "build tool: make (distro-only) [used by lc/lcengine/builders.py]"
 min = "4.3"
 providers = ["distro"]
 quiet = true

@@ -1,4 +1,4 @@
-description = "grim: screenshots (sway: Print / Scroll_Lock) [used by sway/template.config:355]"
+description = "grim: screenshots (sway: Print / Scroll_Lock) [used by sway/template.config]"
 providers = ["distro", "source"]
 check = { cmd = "grim", version_cmd = "grim -h", version_regex = 'grim ([0-9.]+)' }
 # grim has no --version before 1.5: an unknown version still counts as installed (no min)

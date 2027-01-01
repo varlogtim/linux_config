@@ -1,4 +1,4 @@
-description = "Rust toolchain (official standalone installer; Ubuntu 24.04's rustc is too old) [used by lc/lcengine/builders.py:19]"
+description = "Rust toolchain (official standalone installer; Ubuntu 24.04's rustc is too old) [used by lc/lcengine/builders.py]"
 min = "1.96"         # ripgrep 16.0.0 needs rustc >= 1.96; alacritty 0.17 needs 1.85
 providers = ["distro", "binary"]
 quiet = true

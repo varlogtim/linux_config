@@ -1,4 +1,4 @@
-description = "sway: i3-compatible Wayland compositor [used by sway_start.sh:6]"
+description = "sway: i3-compatible Wayland compositor [used by sway_start.sh]"
 min = "1.9"          # Minimum Sway version supported by this config; Ubuntu 24.04 ships 1.9.
 providers = ["distro", "source"]    # per-distro order lives in distros/<id>.toml
 check = { cmd = "sway", version_cmd = "sway --version" }

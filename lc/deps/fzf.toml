@@ -1,4 +1,4 @@
-description = "fzf fuzzy finder (binary-first: single static Go binary) [used by bashrcs/main.bashrc.sh:70; nvim/init.template.lua:139]"
+description = "fzf fuzzy finder (binary-first: single static Go binary) [used by bashrcs/main.bashrc.sh; nvim/init.template.lua]"
 min = "0.48"         # `fzf --bash` shell integration
 providers = ["binary", "distro", "source"]
 check.cmd = "fzf"

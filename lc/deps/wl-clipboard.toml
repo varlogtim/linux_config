@@ -1,4 +1,4 @@
-description = "wl-clipboard: wl-copy / wl-paste (sway: clipboard watch for cliphist) [used by sway/template.config:296]"
+description = "wl-clipboard: wl-copy / wl-paste (sway: clipboard watch for cliphist) [used by sway/template.config]"
 providers = ["distro", "source"]
 check = { cmd = "wl-copy", version_cmd = "wl-copy --version" }
 

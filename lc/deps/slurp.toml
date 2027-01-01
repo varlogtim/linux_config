@@ -1,4 +1,4 @@
-description = "slurp: select a region (sway: Print -> grim -g \"$(slurp)\") [used by sway/template.config:355]"
+description = "slurp: select a region (sway: Print -> grim -g \"$(slurp)\") [used by sway/template.config]"
 providers = ["distro", "source"]
 check = { cmd = "slurp", version_cmd = "slurp -v" }
 

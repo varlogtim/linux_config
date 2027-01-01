@@ -1,4 +1,4 @@
-description = "Mako (Python templating) for rendering configs [used by sway/gen_config.py:9]"
+description = "Mako (Python templating) for rendering configs [used by sway/gen_config.py]"
 min = "1.1"
 providers = ["distro"]
 quiet = true

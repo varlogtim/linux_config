@@ -1,4 +1,4 @@
-description = "kubectl (bashrc alias k=kubectl; binary-first from dl.k8s.io) [used by bashrcs/main.bashrc.sh:25]"
+description = "kubectl (bashrc alias k=kubectl; binary-first from dl.k8s.io) [used by bashrcs/main.bashrc.sh]"
 providers = ["binary", "distro"]        # Arch: kubectl; Ubuntu: no package in the main archive
 check = { cmd = "kubectl", version_cmd = "kubectl version --client", version_regex = 'Client Version: v([0-9.]+)' }
 

@@ -1,4 +1,4 @@
-description = "Go toolchain (official tarball; distro Go is usually too old) [used by lc/deps/juggler.toml:8]"
+description = "Go toolchain (official tarball; distro Go is usually too old) [used by lc/deps/juggler.toml]"
 min = "1.24"
 providers = ["distro", "binary"]
 quiet = true

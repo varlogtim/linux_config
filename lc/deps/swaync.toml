@@ -1,4 +1,4 @@
-description = "SwayNotificationCenter (swaync + swaync-client; sway: Pause / $mod+Pause) [used by sway/template.config:375]"
+description = "SwayNotificationCenter (swaync + swaync-client; sway: Pause / $mod+Pause) [used by sway/template.config]"
 min = "0.9"          # swaync-client -t / -d (both exist in 0.9); 0.9.0 = Ubuntu 24.04
 providers = ["distro", "source"]
 check = { cmd = "swaync", version_cmd = "swaync --version" }

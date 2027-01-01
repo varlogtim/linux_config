@@ -1,4 +1,4 @@
-description = "wlroots compositor library (sway 1.12 needs 0.20.x; sway 1.11 needs 0.19.x) [used by lc/deps/sway.toml:6]"
+description = "wlroots compositor library (sway 1.12 needs 0.20.x; sway 1.11 needs 0.19.x) [used by lc/deps/sway.toml]"
 min = "0.18"
 providers = ["distro", "source"]
 quiet = true

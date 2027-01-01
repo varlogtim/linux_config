@@ -1,4 +1,4 @@
-description = "xkbcommon (wlroots 0.20 needs >= 1.8.0, sway >= 1.5.0) [used by lc/deps/sway.toml:6]"
+description = "xkbcommon (wlroots 0.20 needs >= 1.8.0, sway >= 1.5.0) [used by lc/deps/sway.toml]"
 min = "1.5"
 providers = ["distro", "source"]
 quiet = true

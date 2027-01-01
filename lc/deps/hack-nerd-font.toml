@@ -1,4 +1,4 @@
-description = "Hack Nerd Font (the release zip is the 'source' for a font) [used by sway/template.config:37]"
+description = "Hack Nerd Font (the release zip is the 'source' for a font) [used by sway/template.config]"
 # unversioned: any installed copy counts; `find` prints a path when it is present
 providers = ["binary", "distro"]
 check.find = "fc-list ':family=Hack Nerd Font' file 2>/dev/null | head -n1 | sed 's/: *$//'"
