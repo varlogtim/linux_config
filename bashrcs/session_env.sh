@@ -20,12 +20,8 @@ path_prepend() {
 }
 
 # PATH, listed lowest to highest precedence (the last one ends up first).
-# Golang
-# curl -LO https://go.dev/dl/go1.24.1.linux-amd64.tar.gz
-export GOROOT="$HOME/tmp/golang/go-1.24.1"
-export GOPATH="$HOME/tmp/golang/go_roots/go-1.24.1"
-path_prepend "$GOROOT/bin"
-path_prepend "$GOPATH/bin"
+# Go tools installed with `go install` (GOPATH defaults to ~/go). Per-project Go versions come from go.mod (GOTOOLCHAIN=auto).
+path_prepend "$HOME/go/bin"
 
 path_prepend "$HOME/bin"
 path_prepend "/usr/lib/jvm/java-11-openjdk/bin"   # Java
