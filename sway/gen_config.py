@@ -52,6 +52,12 @@ template_vars = {
     "bg_color": config.colors["gr3"],
     "screenshot_dir": args.screenshot_dir,
     "juggler": cfg_flag("juggler"),  # lc: [config] juggler = false leaves the juggler include out
+    # lc: [config] output_name / output_mode / scale / adaptive_sync in lc/hosts/<hostname>.toml.
+    # Unset -> the old hardcoded desktop monitor (DP-1, 4K@60, adaptive sync on, no scale line).
+    "output_name": os.environ.get("CFG_OUTPUT_NAME") or "DP-1",
+    "output_mode": os.environ.get("CFG_OUTPUT_MODE") or "3840x2160@60Hz",
+    "output_scale": os.environ.get("CFG_SCALE") or "",
+    "adaptive_sync": cfg_flag("adaptive_sync"),
 }
 
 css_template = Template(filename=TEMPLATE_PATH)
