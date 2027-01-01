@@ -2,7 +2,7 @@
 [configs.sway]
 files = [{ kind = "gen", src = "sway/gen_config.py", dest = "sway/config" }]
 [configs.fuzzel]
-files = [{ kind = "link", src = "sway/fuzzel.ini.template", dest = "fuzzel/fuzzel.ini" }]
+files = [{ kind = "link", src = "sway/fuzzel.ini", dest = "fuzzel/fuzzel.ini" }]
 [configs.waybar]
 files = [{ kind = "gen", src = "waybar/gen_config.py", dest = "waybar/config.jsonc" },
          { kind = "gen", src = "waybar/gen_style.py", dest = "waybar/style.css" }]

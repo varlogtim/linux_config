@@ -6,7 +6,6 @@ install = ["sudo", "pacman", "-Sy", "--needed", "--noconfirm"]   # -y refreshes 
 fallback_same_name = true       # an unmapped dep tries a package of the same name (Arch names are mostly generic)
 system_libexec = "/usr/lib"     # xdg-desktop-portal lives in /usr/lib on Arch
 display_manager = ""            # none by default on Arch (set e.g. "sddm" if you installed one)
-pam_dir = "/etc/pam.d"
 
 [bootstrap]
 base = ["core", "toolchain", "build-systems", "scripting", "system-runtime"]
@@ -71,7 +70,7 @@ notify-send = "libnotify"
 [system_setup]
 swaylock-pam = """
 # swaylock cannot unlock the screen without a PAM service file (root-owned):
-echo 'auth include login' | sudo tee /etc/pam.d/swaylock"""
+[ -f /etc/pam.d/swaylock ] || echo 'auth include login' | sudo tee /etc/pam.d/swaylock"""
 brightness-udev = """
 # only if brightnessctl was NOT built with logind support (ENABLE_SYSTEMD=1):
 sudo usermod -aG video $USER     # then add a udev rule giving group video write access to /sys/class/backlight/*/brightness"""

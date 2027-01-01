@@ -121,8 +121,7 @@ class Dnf(PackageManager):
 
 PACKAGE_MANAGERS: dict[str, type[PackageManager]] = {"pacman": Pacman, "apt": Apt, "dnf": Dnf}
 
-_DISTRO_KEYS = {"package_manager", "install", "fallback_same_name", "system_libexec", "pam_dir",
-                "display_manager"}
+_DISTRO_KEYS = {"package_manager", "install", "fallback_same_name", "system_libexec", "display_manager"}
 
 
 @dataclass
@@ -134,7 +133,6 @@ class Distro:
     install_cmd: list[str]
     fallback_same_name: bool
     system_libexec: str
-    pam_dir: str
     display_manager: str                   # service name without .service (login-tty DISABLE_DM=1); "" = none
     bootstrap_base: list[str]
     bootstrap_groups: dict[str, list[str]]
@@ -155,7 +153,6 @@ class Distro:
             install_cmd=list(meta.get("install", [])),
             fallback_same_name=bool(meta.get("fallback_same_name", False)),
             system_libexec=meta.get("system_libexec", "/usr/lib"),
-            pam_dir=meta.get("pam_dir", "/etc/pam.d"),
             display_manager=str(meta.get("display_manager", "")).removesuffix(".service"),
             bootstrap_base=list(boot.get("base", [])),
             bootstrap_groups={k: list(v) for k, v in boot.get("groups", {}).items()},

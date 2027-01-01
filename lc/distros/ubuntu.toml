@@ -5,7 +5,6 @@ package_manager = "apt"         # candidate = apt-cache policy, owner = dpkg -S
 install = ["sudo", "apt-get", "install", "-y"]
 fallback_same_name = false      # Debian names differ a lot; unmapped => binary/source
 system_libexec = "/usr/libexec" # xdg-desktop-portal lives in /usr/libexec on Ubuntu
-pam_dir = "/etc/pam.d"
 display_manager = "gdm3"        # Ubuntu desktop's graphical login; `lc login-tty DISABLE_DM=1` disables it
 
 [bootstrap]
@@ -126,7 +125,7 @@ deps.wlroots = { providers = ["source"] }
 [system_setup]
 swaylock-pam = """
 # swaylock cannot unlock the screen without a PAM service file (root-owned):
-echo 'auth include login' | sudo tee /etc/pam.d/swaylock"""
+[ -f /etc/pam.d/swaylock ] || echo 'auth include login' | sudo tee /etc/pam.d/swaylock"""
 brightness-udev = """
 # only if brightnessctl was NOT built with logind support (ENABLE_SYSTEMD=1):
 sudo usermod -aG video $USER     # then add a udev rule giving group video write access to /sys/class/backlight/*/brightness"""
