@@ -119,7 +119,7 @@ class DistroTests(unittest.TestCase):
         self.assertEqual(e.recipe("juggler").pin.ref, "05eda04d34cfd55a5755051a46aa49dbdc5cb7cb")
 
     def test_arch_install_refreshes_the_package_database(self):
-        # user decision 2026-12-20: pacman -Sy, so a stale database does not fail the install with 404s
+        # -y refreshes the package database first so stale package URLs don't fail with 404s.
         from pathlib import Path
         from lcengine.engine import Engine
         root = Path(__file__).resolve().parent.parent

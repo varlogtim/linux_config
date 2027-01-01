@@ -1,4 +1,4 @@
-description = "libwayland (client/server libs; wlroots 0.20 needs >= 1.24.0) [used by lc/deps/sway.toml:6]"
+description = "libwayland (client/server libs; wlroots 0.20 needs >= 1.24.0) [used by lc/deps/sway.toml]"
 min = "1.21"         # lowest of anything we build (sway: >= 1.21.0)
 providers = ["distro", "source"]
 quiet = true

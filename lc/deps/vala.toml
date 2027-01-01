@@ -1,4 +1,4 @@
-description = "Vala compiler (build tool for swaync) [used by lc/deps/swaync.toml:16]"
+description = "Vala compiler (build tool for swaync) [used by lc/deps/swaync.toml]"
 providers = ["distro"]
 quiet = true
 check = { cmd = "valac", version_cmd = "valac --version" }

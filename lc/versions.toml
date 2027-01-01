@@ -13,7 +13,7 @@ alacritty = "0.17.0"
 juggler = { version = "0.0.0-git05eda04", ref = "05eda04d34cfd55a5755051a46aa49dbdc5cb7cb" }
 hack-nerd-font = "3.5.1"
 go = "1.24.1"
-rust = "1.100.1"            # ripgrep 16.0.0 needs rustc >= 1.96 (1.88 failed the build)
+rust = "1.100.1"            # ripgrep 16.0.0 needs rustc >= 1.96
 wayland-protocols = "1.50"  # wlroots 0.20 needs >= 1.47
 waybar = "0.16.0"
 # Library chain: built only when the distro's copy is below a dependant's needs (e.g. Ubuntu 24.04)

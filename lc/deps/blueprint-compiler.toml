@@ -1,4 +1,4 @@
-description = "blueprint-compiler: GTK UI files (build tool for swaync 0.11+) [used by lc/deps/swaync.toml:16]"
+description = "blueprint-compiler: GTK UI files (build tool for swaync 0.11+) [used by lc/deps/swaync.toml]"
 providers = ["distro"]
 quiet = true
 check = { cmd = "blueprint-compiler", version_cmd = "blueprint-compiler --version" }

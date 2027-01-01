@@ -1,4 +1,4 @@
-description = "neovim (distro if new enough, else release tarball, else source) [used by tools/git_set_global_config.sh:17]"
+description = "neovim (distro if new enough, else release tarball, else source) [used by tools/git_set_global_config.sh]"
 min = "0.11"         # the config uses vim.lsp.config / vim.lsp.enable
 providers = ["distro", "binary", "source"]
 check = { cmd = "nvim", version_cmd = "nvim --version" }

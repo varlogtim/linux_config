@@ -30,14 +30,11 @@ path_prepend "${KREW_ROOT:-$HOME/.krew}/bin"      # Krew (kubectl plugins)
 export PATH
 unset -f path_prepend
 
-# lc's generated environment (`make -C lc env`): ~/.local/bin on PATH (already there from
-# above, so the order is kept), plus XDG_DATA_DIRS, XCURSOR_PATH, TERMINFO_DIRS, MANPATH and
-# PKG_CONFIG_PATH so sway, portals and notifications find icons, D-Bus services and portal
-# files that lc built into ~/.local. Some of its lines append unconditionally, so it is
-# read once per session; LINUX_CONFIG_ENV marks that it was.
-if [ -z "${LINUX_CONFIG_ENV:-}" ] && [ -r "$HOME/.config/linux_config/env.sh" ]; then
+# lc's generated environment (`make -C lc env`): ~/.local/bin on PATH, plus XDG_DATA_DIRS,
+# XCURSOR_PATH, TERMINFO_DIRS, MANPATH and PKG_CONFIG_PATH so Sway, portals, and notifications
+# find files installed under ~/.local. All prepends in env.sh are idempotent.
+if [ -r "$HOME/.config/linux_config/env.sh" ]; then
     . "$HOME/.config/linux_config/env.sh"
-    export LINUX_CONFIG_ENV=1
 fi
 
 export TZ='America/New_York'

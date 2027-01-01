@@ -1,4 +1,4 @@
-description = "libdrm (wlroots 0.20 needs >= 2.4.129) [used by lc/deps/wlroots.toml:6]"
+description = "libdrm (wlroots 0.20 needs >= 2.4.129) [used by lc/deps/wlroots.toml]"
 min = "2.4.122"
 providers = ["distro", "source"]
 quiet = true

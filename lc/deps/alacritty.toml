@@ -1,4 +1,4 @@
-description = "alacritty terminal (cargo) [used by sway/template.config:105]"
+description = "alacritty terminal (cargo) [used by sway/template.config]"
 min = "0.13"
 providers = ["distro", "source"]
 check.cmd = "alacritty"

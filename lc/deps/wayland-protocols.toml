@@ -1,4 +1,4 @@
-description = "Wayland protocol XML (build-time; data only) [used by lc/deps/sway.toml:6]"
+description = "Wayland protocol XML (build-time; data only) [used by lc/deps/sway.toml]"
 min = "1.31"
 providers = ["distro", "source"]
 quiet = true

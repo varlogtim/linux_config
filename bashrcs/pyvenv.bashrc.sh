@@ -1,11 +1,8 @@
 # Python venvs that live OUTSIDE the source tree, entered via direnv.
 #
-# Problem:
-#   Every repo used to carry its own venv (.venv, .mlis-py3.13, ...) plus an
-#   .envrc of `source .venv/bin/activate`. That path is RELATIVE to the .envrc,
-#   so a `git worktree` of the same repo has no venv (or a dangling .envrc), a
-#   checkout cannot be thrown away without losing its venv, and the venv name
-#   said nothing true about its python (.mlis-py3.13 was actually 3.12).
+# Rationale:
+#   Virtual environments live outside source trees, so worktrees can share them
+#   and deleting a checkout does not delete its environment.
 #
 # Solution:
 #   One directory, $PY_VENVS (~/tmp/pyvenvs), holds every venv, named

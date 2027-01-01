@@ -4,13 +4,12 @@
     files = [ { kind = "gen",  src = "waybar/gen_config.py", dest = "waybar/config.jsonc" },
               { kind = "link", src = "lsd/config.yaml",      dest = "lsd/config.yaml" } ]
 
-kind = gen   run your existing generator (`python3 SRC --out OUT` in SRC's directory) into
+kind = gen   run the generator (`python3 SRC --out OUT` in SRC's directory) into
              state/rendered/DEST, then symlink DEST to it
 kind = link  symlink DEST to the static file
 `dest` is relative to ~/.config, unless it is absolute or starts with ~/ (the home directory, e.g.
 "~/.bash_profile").
 An existing file at DEST is never overwritten: it is renamed to DEST.lc-bak.<timestamp> first. Host knobs from [config] reach generators as CFG_<NAME>.
-Generic Mako rendering (`render`) is the deferred later change.
 """
 from __future__ import annotations
 

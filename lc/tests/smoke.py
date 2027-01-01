@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hermetic engine test (port of the make-era test/engine-smoke.sh): toy git repos and a toy tarball,
+"""Hermetic engine tests: toy git repos and a toy tarball,
 fake $HOME, no network, no sudo, no distro packages. Needs: python3 >= 3.11, git, make.
 Usage: tests/smoke.py   -> PASS lines; exits 1 at the first FAIL."""
 from __future__ import annotations
@@ -61,7 +61,7 @@ def setup() -> str:
     (deps / "toyapp.toml").write_text(f'providers = ["source"]\ncheck.cmd = "toyapp"\nrequires = ["toylib"]\n'
                                       f'[needs]\n"1.0" = ["toylib>=2,<3"]\n"1.1" = ["toylib>=1,<2"]\n'
                                       f'[source]\nurl = "file://{T}/fix/toyapp"\ntype = "make"\n')
-    # shell variables in hooks must reach the shell intact (make-era regression: expanded twice)
+    # Shell variables in hooks must reach the shell unexpanded.
     (deps / "toybin.toml").write_text(f'providers = ["binary"]\ncheck.cmd = "toybin"\n'
                                       'stage_hook = \'d="$DEST/share"; mkdir -p "$d" && echo hooked > "$d/toybin-hook"\'\n'
                                       f'[binary]\nurl = "file://{T}/fix/toybin-1.0.tar.gz"\nstrip = 1\ninto = "bin"\n')

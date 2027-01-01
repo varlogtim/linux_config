@@ -1,4 +1,4 @@
-description = "direnv (bashrc: eval \"$(direnv hook bash)\"; binary-first: static Go binary) [used by bashrcs/main.bashrc.sh:92]"
+description = "direnv (bashrc: eval \"$(direnv hook bash)\"; binary-first: static Go binary) [used by bashrcs/main.bashrc.sh]"
 providers = ["binary", "distro", "source"]
 check = { cmd = "direnv", version_cmd = "direnv version" }
 

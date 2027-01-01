@@ -1,4 +1,4 @@
-description = "lsd: ls replacement (bashrc alias ls=lsd; config in lsd/) [used by bashrcs/main.bashrc.sh:15]"
+description = "lsd: ls replacement (bashrc alias ls=lsd; config in lsd/) [used by bashrcs/main.bashrc.sh]"
 min = "0.23"         # custom colors (lsd/colors.yaml)
 providers = ["binary", "distro", "source"]
 check = { cmd = "lsd", version_cmd = "lsd --version" }

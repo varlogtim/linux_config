@@ -1,4 +1,4 @@
-description = "brightnessctl: backlight keys (sway: XF86MonBrightnessUp/Down) [used by sway/template.config:244]"
+description = "brightnessctl: backlight keys (sway: XF86MonBrightnessUp/Down) [used by sway/template.config]"
 providers = ["distro", "source"]
 check = { cmd = "brightnessctl", version_cmd = "brightnessctl --version" }
 

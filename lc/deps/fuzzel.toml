@@ -1,4 +1,4 @@
-description = "fuzzel: launcher and dmenu (sway $menu, cliphist picker; config sway/fuzzel.ini.template) [used by sway/template.config:349]"
+description = "fuzzel: launcher and dmenu (sway $menu, cliphist picker; config sway/fuzzel.ini.template) [used by sway/template.config]"
 min = "1.9"          # --dmenu and the ini keys in fuzzel.ini.template; 1.9.2 = Ubuntu 24.04
 providers = ["distro", "source"]
 check = { cmd = "fuzzel", version_cmd = "fuzzel --version" }

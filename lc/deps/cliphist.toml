@@ -1,4 +1,4 @@
-description = "cliphist: clipboard history (sway: wl-paste --watch cliphist store; $mod+Ctrl+p) [used by sway/template.config:296]"
+description = "cliphist: clipboard history (sway: wl-paste --watch cliphist store; $mod+Ctrl+p) [used by sway/template.config]"
 providers = ["binary", "distro", "source"]
 check = { cmd = "cliphist", version_cmd = "cliphist version" }
 

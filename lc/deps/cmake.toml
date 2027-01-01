@@ -1,4 +1,4 @@
-description = "build tool: cmake (distro-only) [used by lc/deps/neovim.toml:16]"
+description = "build tool: cmake (distro-only) [used by lc/deps/neovim.toml]"
 min = "3.22"
 providers = ["distro"]
 quiet = true

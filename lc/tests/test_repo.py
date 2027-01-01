@@ -92,6 +92,18 @@ class RepoTests(unittest.TestCase):
         self.assertFalse((self.sb.home / ".config/one/file.txt").exists())
         self.assertFalse((self.sb.home / ".config/linux_config/env.sh").exists())
 
+    def test_install_rebuilds_stale_build(self):
+        e = self.sb.engine()
+        tree = e.store.tree("other", "1.0")
+        (tree / "bin").mkdir(parents=True)
+        (tree / "bin/other").write_text("#!/bin/sh\n")
+        import json
+        (tree / "meta.json").write_text(json.dumps({"build_hash": "stale-hash"}))
+        with mock.patch.object(e, "build") as m_build, mock.patch.object(e, "use") as m_use:
+            e.install("other", "1.0")
+            m_build.assert_called_once_with("other", "1.0")
+            m_use.assert_called_once_with("other", "1.0")
+
     def test_list_works_on_an_unknown_distro(self):
         for args in (["list"], ["list", "--groups"]):
             rc, out = self.raw(*args, "DISTRO=plan9")
