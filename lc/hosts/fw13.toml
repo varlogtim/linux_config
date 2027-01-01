@@ -6,3 +6,6 @@ juggler = false
 output_name   = "eDP-1"
 output_mode   = "2256x1504@60Hz"
 scale         = "1.0"
+touchpad_scroll_factor = "0.5"
+touchpad_accel         = "0.2"
+touchpad_tap           = false

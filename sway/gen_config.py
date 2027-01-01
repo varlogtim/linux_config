@@ -58,6 +58,11 @@ template_vars = {
     "output_mode": os.environ.get("CFG_OUTPUT_MODE") or "3840x2160@60Hz",
     "output_scale": os.environ.get("CFG_SCALE") or "",
     "adaptive_sync": cfg_flag("adaptive_sync"),
+    # lc: [config] touchpad_scroll_factor / touchpad_accel / touchpad_tap in lc/hosts/<hostname>.toml.
+    # Unset -> scroll_factor 1.0, libinput's default pointer speed (no accel line), tap-to-click on.
+    "touchpad_scroll_factor": os.environ.get("CFG_TOUCHPAD_SCROLL_FACTOR") or "1.0",
+    "touchpad_accel": os.environ.get("CFG_TOUCHPAD_ACCEL") or "",
+    "touchpad_tap": cfg_flag("touchpad_tap"),
 }
 
 css_template = Template(filename=TEMPLATE_PATH)
