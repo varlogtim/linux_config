@@ -1,5 +1,5 @@
 # ~/.bash_profile: read by bash login shells only (the TTY login, `ssh`, `bash -l`).
-# Placed by `make -C lc configs` (configs.toml [configs.bash]).
+# Placed by `make configs` (configs.toml [configs.bash]).
 #
 # Sets the session environment before Sway starts, so Sway and the programs it
 # launches find ~/.local/bin (cliphist, etc.).

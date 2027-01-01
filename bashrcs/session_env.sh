@@ -30,7 +30,7 @@ path_prepend "${KREW_ROOT:-$HOME/.krew}/bin"      # Krew (kubectl plugins)
 export PATH
 unset -f path_prepend
 
-# lc's generated environment (`make -C lc env`): ~/.local/bin on PATH, plus XDG_DATA_DIRS,
+# lc's generated environment (`make env`): ~/.local/bin on PATH, plus XDG_DATA_DIRS,
 # XCURSOR_PATH, TERMINFO_DIRS, MANPATH and PKG_CONFIG_PATH so Sway, portals, and notifications
 # find files installed under ~/.local. All prepends in env.sh are idempotent.
 if [ -r "$HOME/.config/linux_config/env.sh" ]; then

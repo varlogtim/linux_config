@@ -30,11 +30,11 @@ This repository uses composable parts that work alone or together:
 - **Recipe**: A TOML file in `lc/deps/` that defines one dependency, its minimum version, its check command, and its providers.
 - **Provider**: A method that supplies a dependency (`distro`, `binary`, or `source`). Each recipe or override layer sets the provider order.
 - **Group**: A named list of recipes in `lc/groups.toml` (for example `cli`, `wayland-core`, `desktop`).
-- **Config**: An entry in `lc/configs.toml` that links static files or runs a generator. You can place one config alone (for example `make -C lc config-sway`).
+- **Config**: An entry in `lc/configs.toml` that links static files or runs a generator. You can place one config alone (for example `make config-sway`).
 - **Generator**: A Python script (`gen_*.py`) that renders a Mako template with shared helpers from `gen_helpers.py`.
 - **Host file**: A TOML file in `lc/hosts/<hostname>.toml` that overrides versions, providers, and `[config]` values for one machine.
 
-You can install one dependency (`./lc dep ripgrep`) or place one config (`make -C lc config-sway`) without running the full setup.
+You can install one dependency (`./lc dep ripgrep`) or place one config (`make config-sway`) without running the full setup.
 
 ## Supported distributions
 
@@ -76,28 +76,28 @@ WARNING: Steps 3, 6, and 7 run `sudo` commands that change system packages or sy
    ```
 2. Preview the dependency plan for the current machine:
    ```sh
-   make -C lc plan
+   make plan
    ```
 3. Install the base distribution packages and runtime libraries:
    ```sh
-   make -C lc bootstrap
+   make bootstrap
    ```
 4. Install all user-space dependencies:
    ```sh
-   make -C lc deps
+   make deps
    ```
 5. Generate the shell environment files and place all configs:
    ```sh
-   make -C lc env configs
+   make env configs
    ```
 6. Review and run the root-only system setup steps (PAM file for `swaylock`, Chrome policy, Docker):
    ```sh
-   make -C lc system-setup
+   make system-setup
    ```
    CAUTION: Answer `n` to `brightness-udev` if `brightnessctl` already works through `systemd-logind`.
 7. Configure the machine to boot to a text TTY login instead of a graphical display manager:
    ```sh
-   make -C lc login-tty
+   make login-tty
    ```
 8. Log out of the current session and log back in on the TTY.
 9. Start Sway from the TTY:
@@ -108,7 +108,7 @@ WARNING: Steps 3, 6, and 7 run `sudo` commands that change system packages or sy
 ## Host settings
 
 Each host file lives at `lc/hosts/<hostname>.toml`, where `<hostname>` matches `hostname -s`.
-When `make -C lc configs` runs, `lc` exports every key in the `[config]` table as an environment variable named `CFG_<KEY>`.
+When `make configs` runs, `lc` exports every key in the `[config]` table as an environment variable named `CFG_<KEY>`.
 Generators read those variables through `cfg_str` and `cfg_flag` in `gen_helpers.py`.
 
 | Key | Type | Default | Effect |
@@ -140,11 +140,11 @@ Generators read those variables through `cfg_str` and `cfg_flag` in `gen_helpers
    ```
 3. Preview the config changes without writing files:
    ```sh
-   make -C lc configs DRY_RUN=1
+   make configs DRY_RUN=1
    ```
 4. Apply the configs:
    ```sh
-   make -C lc configs
+   make configs
    ```
 
 ## Add or update a dependency
@@ -157,7 +157,7 @@ Generators read those variables through `cfg_str` and `cfg_flag` in `gen_helpers
 3. Add the recipe name to a group in `lc/groups.toml`.
 4. Check for newer upstream releases against current pins:
    ```sh
-   make -C lc outdated
+   make outdated
    ```
 5. To update a pinned version, edit `lc/versions.toml`. For binary providers, run `./lc/lc checksum <name>` and paste the result into `lc/checksums.toml`.
 
