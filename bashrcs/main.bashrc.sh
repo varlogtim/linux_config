@@ -1,46 +1,25 @@
 ##########################################
-# PATH first
+# Session environment first
 #
-# Every PATH change lives here, before anything else in this file runs, so later
-# `command -v` checks (lsd, direnv, ...) see tools installed in ~/.local/bin by lc,
-# ~/bin, Go and Krew. Each directory is prepended only once, so nested shells don't
-# grow PATH. Listed lowest to highest precedence (the last one wins); the resulting
-# order is the same as before the move.
-path_prepend() {
-    case ":$PATH:" in
-        *":$1:"*) ;;
-        *) PATH="$1${PATH:+:$PATH}" ;;
-    esac
-}
-
-# Golang
-# curl -LO https://go.dev/dl/go1.24.1.linux-amd64.tar.gz
-export GOROOT="$HOME/tmp/golang/go-1.24.1"
-export GOPATH="$HOME/tmp/golang/go_roots/go-1.24.1"
-path_prepend "$GOROOT/bin"
-path_prepend "$GOPATH/bin"
-
-path_prepend "$HOME/bin"
-path_prepend "/usr/lib/jvm/java-11-openjdk/bin"   # Java
-path_prepend "$HOME/.local/bin"                   # lc-managed apps (lsd, direnv, fzf, ...)
-path_prepend "${KREW_ROOT:-$HOME/.krew}/bin"      # Krew (kubectl plugins)
-export PATH
-unset -f path_prepend
+# PATH and the other session-wide variables live in session_env.sh, shared with
+# ~/.bash_profile (which sway's TTY login reads). Read it before anything else in
+# this file so later `command -v` checks (lsd, direnv, ...) see ~/.local/bin, ~/bin,
+# Go and Krew.
+BASHRC_DIR=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
+[ -r "${BASHRC_DIR}/session_env.sh" ] && source "${BASHRC_DIR}/session_env.sh"
 
 # Emacs mode
 set -o emacs
 
 
-export TZ='America/New_York'
-export XDG_CURRENT_DESKTOP=sway
-export BROWSER="/usr/bin/firefox"
-export CSCOPE_EDITOR=/usr/bin/vim
-export EDITOR=/usr/bin/vim
 export TERMINFO="/usr/share/terminfo"
-export KUBE_EDITOR="nvim"
 
 # Aliases
-if command -v lsd >/dev/null 2>&1; then
+# The Linux console (TERM=linux, a bare TTY) uses a bitmap font without Nerd Font
+# glyphs, so lsd's icons would show as boxes there: keep lsd, drop the icons.
+if [ "$TERM" = linux ] && command -v lsd >/dev/null 2>&1; then
+    alias ls='lsd --icon never'
+elif command -v lsd >/dev/null 2>&1; then
     alias ls='lsd'
 else
     alias ls='ls --color=always'
@@ -60,13 +39,6 @@ alias wlc='wl-copy'
 # - Break specific components out into separate bashrc files and/or functions.
 # - Create a script which populates direnv files with specific versions of utils.
 #   (done for python: pyvenv.bashrc.sh / $PY_VENVS; still TODO for go/node/java)
-
-
-# Include paths
-export LD_LIBRARY_PATH=/usr/lib/modules/$(uname -r)/build/include/:/usr/lib/modules/$(uname -r)/build/arch/x86/include/:/usr/lib/modules/$(uname -r)/build/arch/x86/include/generated/:/usr/include/
-export LIBRARY_PATH=/usr/lib/modules/$(uname -r)/build/include/:/usr/lib/modules/$(uname -r)/build/arch/x86/include/:/usr/lib/modules/$(uname -r)/build/arch/x86/include/generated/:/usr/include/
-export C_INCLUDE=/usr/lib/modules/$(uname -r)/build/include/:/usr/lib/modules/$(uname -r)/build/arch/x86/include/:/usr/lib/modules/$(uname -r)/build/arch/x86/include/generated/:/usr/include/
-
 
 
 ##########################################
@@ -159,15 +131,15 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-# Golang, Java, ~/.local/bin and Krew PATH entries moved to the top of this file
-# (see "PATH first"), so every `command -v` check sees them.
+# Golang, Java, ~/.local/bin and Krew PATH entries live in session_env.sh
+# (read at the top of this file).
 
 ##########################################
 # Extended Bashrcs:
 #
 # TODO:
 # - Add host specific bashrc
-BASHRC_DIR=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
+# BASHRC_DIR is set at the top of this file.
 
 # Prompt
 if [ -f "${BASHRC_DIR}/prompt.bashrc.sh" ]; then

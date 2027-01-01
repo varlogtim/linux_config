@@ -7,7 +7,9 @@
 kind = gen   run your existing generator (`python3 SRC --out OUT` in SRC's directory) into
              state/rendered/DEST, then symlink DEST to it
 kind = link  symlink DEST to the static file
-`dest` is relative to ~/.config unless absolute. Host knobs from [config] reach generators as CFG_<NAME>.
+`dest` is relative to ~/.config, unless it is absolute or starts with ~/ (the home directory, e.g.
+"~/.bash_profile").
+An existing file at DEST is never overwritten: it is renamed to DEST.lc-bak.<timestamp> first. Host knobs from [config] reach generators as CFG_<NAME>.
 Generic Mako rendering (`render`) is the deferred later change.
 """
 from __future__ import annotations
@@ -53,6 +55,8 @@ class Configs:
         self.env = {**os.environ, **facts, **{f"CFG_{k.upper()}": str(v) for k, v in knobs.items()}}
 
     def _dest(self, dest: str) -> Path:
+        if dest.startswith("~/"):
+            return Path.home() / dest[2:]
         return Path(dest) if dest.startswith("/") else self.paths.config_home / dest
 
     def apply(self, names: list[str]) -> None:
@@ -73,7 +77,7 @@ class Configs:
                 if f["kind"] == "link":
                     _place_link(src, dest)
                     continue
-                out = self.paths.state / "rendered" / f["dest"].lstrip("/")
+                out = self.paths.state / "rendered" / f["dest"].removeprefix("~").lstrip("/")
                 out.parent.mkdir(parents=True, exist_ok=True)
                 run = subprocess.run([sys.executable, str(src), "--out", str(out)], cwd=src.parent, env=self.env)
                 if run.returncode != 0:
