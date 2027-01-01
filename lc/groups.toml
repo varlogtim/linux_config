@@ -6,7 +6,6 @@ terminal = ["alacritty"]
 wayland-core = ["wayland-protocols", "wlroots", "sway", "waybar"]
 # what the sway config calls (exec / bindsym) besides sway itself
 desktop = ["swaylock", "fuzzel", "swaync", "grim", "slurp", "wl-clipboard", "cliphist", "brightnessctl", "pactl", "notify-send", "xdg-desktop-portal-wlr"]
-audio = ["mpd"]
 dev = ["kubectl"]
 mine = ["juggler"]
 fonts = ["hack-nerd-font"]
