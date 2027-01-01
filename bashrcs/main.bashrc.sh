@@ -12,7 +12,6 @@ BASHRC_DIR=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
 set -o emacs
 
 
-export TERMINFO="/usr/share/terminfo"
 
 # Aliases
 # The Linux console (TERM=linux, a bare TTY) uses a bitmap font without Nerd Font
@@ -56,25 +55,18 @@ HISTFILESIZE=100000  # commands in history file.
 shopt -s histappend
 
 ### Fuzzy Finder
-# TODO: clean this up
-if [ -e /usr/share/fzf/key-bindings.bash ]; then
-    source /usr/share/fzf/key-bindings.bash
+if command -v fzf >/dev/null 2>&1 && fzf --bash >/dev/null 2>&1; then
+    eval "$(fzf --bash)"
 else
-    # Ubuntu path
-    if [ -e /usr/share/doc/fzf/examples/key-bindings.bash ]; then
+    if [ -e /usr/share/fzf/key-bindings.bash ]; then
+        source /usr/share/fzf/key-bindings.bash
+    elif [ -e /usr/share/doc/fzf/examples/key-bindings.bash ]; then
         source /usr/share/doc/fzf/examples/key-bindings.bash
-    else
-        echo "Couldn't find fzf bash key-bindings"
     fi
-fi
-if [ -e /usr/share/fzf/completion.bash ]; then
-    source /usr/share/fzf/completion.bash
-else
-    # Ubuntu path
-    if [ -e /usr/share/bash-completion/completions/fzf ]; then
+    if [ -e /usr/share/fzf/completion.bash ]; then
+        source /usr/share/fzf/completion.bash
+    elif [ -e /usr/share/bash-completion/completions/fzf ]; then
         source /usr/share/bash-completion/completions/fzf
-    else
-        echo "Couldn't find fzf bash completions"
     fi
 fi
 
