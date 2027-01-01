@@ -121,6 +121,8 @@ Generators read those variables through `cfg_str` and `cfg_flag` in `gen_helpers
 | `touchpad_accel` | string | unset | Touchpad `pointer_accel` from `-1.0` to `1.0` (omitted when unset). |
 | `touchpad_tap` | bool | `true` | Enable or disable touchpad tap-to-click in Sway. |
 | `screenshot_dir` | string | `~/screenshots` | Directory where Sway saves `grim` screenshots. |
+| `personal_browser` | string | `firefox -P default-release` | Command launched by `Super+B` in Sway. |
+| `work_browser` | string | `chromium --profile-directory='Profile 1' ...` | Command launched by `Super+Shift+B` in Sway. |
 | `juggler` | bool | `true` | Include optional `juggler` bindings in Sway and module in Waybar. |
 
 ## Add a host
