@@ -29,7 +29,9 @@ usage: lc <command> [name ...] [NAME=VALUE ...]
   deps                resolve every dep                   group <g>  (or just: lc <g>)  resolve a group
   outdated [x...]     newer upstream release tags than the pins
   bootstrap [for='dep|group ...'] [groups='g ...'] [YES=1]  base + pending packages (asks first)
-  bootstrap-print     the same, print only                system-setup   print root-only steps
+  bootstrap-print     the same, print only
+  system-setup [step...] [YES=1]   root-only steps (PAM, udev, browser policy): shows each, asks, runs it with sudo
+  system-setup-print [step...]     the same, print only (so does DRY_RUN=1)
   checksum <x>        print the line for checksums.toml   pack <x> LOCAL_MIRROR=dir
   env                 write ~/.config/linux_config/env.sh and friends
   configs [name...]   place config files                  config-status
@@ -147,8 +149,8 @@ def run(e: Engine, command: str, names: list[str], opts: list[str]) -> int | Non
             login.login_tty(e, disable_dm=e.flags.disable_dm, dry_run=e.flags.dry_run)
         case "login-revert":
             login.login_revert(e, dry_run=e.flags.dry_run)
-        case "system-setup":
-            e.system_setup()
+        case "system-setup" | "system-setup-print":
+            e.system_setup(names, print_only=command == "system-setup-print" or "--print" in opts)
         case "env":
             write_env(e.paths, e.distro.system_libexec)
         case "configs" | "config-status":

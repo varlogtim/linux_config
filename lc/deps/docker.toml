@@ -1,5 +1,5 @@
 description = "docker engine + CLI; distro-only (a root daemon: systemd unit, docker group) [kept by user request]"
 providers = ["distro"]
 check = { cmd = "docker", version_cmd = "docker --version" }
-# Ubuntu's docker.io replaces the get.docker.com script (docker-ce). Afterwards (root, printed by system-setup):
+# Ubuntu's docker.io replaces the get.docker.com script (docker-ce). Afterwards (root; `lc system-setup` asks, then runs it):
 #   sudo systemctl enable --now docker && sudo usermod -aG docker $USER

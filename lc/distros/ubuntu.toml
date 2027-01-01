@@ -125,7 +125,7 @@ deps.wlroots = { providers = ["source"] }
 
 [system_setup]
 swaylock-pam = """
-# swaylock cannot unlock the screen without a PAM service file (root-owned, so we only print it):
+# swaylock cannot unlock the screen without a PAM service file (root-owned):
 echo 'auth include login' | sudo tee /etc/pam.d/swaylock"""
 brightness-udev = """
 # only if brightnessctl was NOT built with logind support (ENABLE_SYSTEMD=1):
@@ -134,3 +134,11 @@ docker = """
 # docker: start the daemon and let your user talk to it (log out and back in afterwards)
 sudo systemctl enable --now docker
 sudo usermod -aG docker $USER"""
+# TODO(firefox): tab unloading is one pref, browser.tabs.unloadOnLowMemory = true. It is per
+# profile, so it belongs in a user.js linked into every profile in profiles.ini (snap Firefox
+# keeps them under ~/snap/firefox/common/.mozilla/firefox/), not here. Not done yet.
+chrome-memory-saver = """
+# Chrome/Chromium Memory Saver on, at Maximum savings (chrome/policies/memory-saver.json).
+# A managed policy, so it covers every profile and Chrome shows "Managed by your organization".
+# lc runs this from the repo root. A browser that is not installed just ignores its folder.
+for d in /etc/opt/chrome /etc/chromium-browser; do sudo install -Dm644 chrome/policies/memory-saver.json $d/policies/managed/memory-saver.json; done"""
