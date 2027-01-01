@@ -367,28 +367,35 @@ class Engine:
                 ok(f"{name} {recipe.version} already built (inactive; {active} is active). "
                    f"{activate_hint(name, recipe.version)}")
             return
-        for provider in self.providers(recipe):
+        provider = self._try_providers(recipe, self.providers(recipe), activate_if_none=True, stack=stack,
+                                       label=f"trying provider '{{p}}' for {name} ({recipe.version})")
+        if provider is None:
+            raise LcError(f"{name}: no provider could supply it. Tried: {' '.join(recipe.providers) or 'none'}. "
+                          f"See: make plan-{name} / make info-{name}")
+        active = self.store.active(name)
+        state = "" if active == recipe.version else f", inactive; {active} is active"
+        ok(f"{name} {recipe.version} via {provider.name} (managed:{name}/{recipe.version}{state})")
+        if active not in (None, recipe.version):
+            say(f"  {activate_hint(name, recipe.version)}")
+
+    def _try_providers(self, recipe: Recipe, providers: list[Provider], *, activate_if_none: bool,
+                       stack: tuple[str, ...], label: str) -> Provider | None:
+        for provider in providers:
             plan = provider.plan(recipe)
             if plan.state is Readiness.PENDING:
-                raise LcError(f"{name}: provider '{provider.name}' is selected but needs system packages first: "
-                              f"{plan.pending_text}. Run: make bootstrap for={name}")
+                raise LcError(f"{recipe.name}: provider '{provider.name}' needs system packages first: "
+                              f"{plan.pending_text}. Run: make bootstrap for={recipe.name}")
             if plan.state is Readiness.SKIP:
                 say(f"  skip {provider.name}: {plan.reason}")
                 continue
-            say(f"  trying provider '{provider.name}' for {name} ({recipe.version})")
+            say("  " + label.format(p=provider.name))
             try:
-                self._provide(recipe, provider, activate_if_none=True, stack=stack)
+                self._provide(recipe, provider, activate_if_none=activate_if_none, stack=stack)
             except LcError as e:
-                warn(f"{name}: provider '{provider.name}' failed: {e}")
+                warn(f"{recipe.name}: provider '{provider.name}' failed: {e}")
                 continue
-            active = self.store.active(name)
-            state = "" if active == recipe.version else f", inactive; {active} is active"
-            ok(f"{name} {recipe.version} via {provider.name} (managed:{name}/{recipe.version}{state})")
-            if active not in (None, recipe.version):
-                say(f"  {activate_hint(name, recipe.version)}")
-            return
-        raise LcError(f"{name}: no provider could supply it. Tried: {' '.join(recipe.providers) or 'none'}. "
-                      f"See: make plan-{name} / make info-{name}")
+            return provider
+        return None
 
     def build(self, name: str, version: str | None = None) -> None:
         """`make build-<x>`: build the pin (or VERSION=) into opt/ and never change the active symlink."""
@@ -405,29 +412,16 @@ class Engine:
         if not managed:
             raise LcError(f"{name}: no source/binary/local recipe to build (it is distro-provided). "
                           f"Use: make dep-{name} / make bootstrap for={name}")
-        for provider in managed:
-            plan = provider.plan(recipe)
-            if plan.state is Readiness.PENDING:
-                raise LcError(f"{name}: provider '{provider.name}' needs system packages first: {plan.pending_text}. "
-                              f"Run: make bootstrap for={name}")
-            if plan.state is Readiness.SKIP:
-                say(f"  skip {provider.name}: {plan.reason}")
-                continue
-            say(f"  building {name} {recipe.version} via '{provider.name}'")
-            try:
-                self._provide(recipe, provider, activate_if_none=False, stack=())
-            except LcError as e:
-                warn(f"{name}: provider '{provider.name}' failed: {e}")
-                continue
-            return
-        raise LcError(f"{name}: build failed. Tried: {' '.join(p.name for p in managed)}")
+        if self._try_providers(recipe, managed, activate_if_none=False, stack=(),
+                               label=f"building {name} {recipe.version} via '{{p}}'") is None:
+            raise LcError(f"{name}: build failed. Tried: {' '.join(p.name for p in managed)}")
 
     def install(self, name: str, version: str | None = None) -> None:
         """`make install-<x>`: build if needed, then activate (honouring active dependants' constraints)."""
         recipe = self.recipe(name, version=version)
         if not recipe.version:
             raise LcError(f"usage: make install-{name} [VERSION=x]")
-        if self.flags.rebuild or not self.store.is_installed(name, recipe.version):
+        if self.flags.rebuild or not self._built_and_current(recipe):
             self.build(name, recipe.version)
             if self.store.active(name) == recipe.version:     # a rebuild of the active tree was relinked in place
                 return
