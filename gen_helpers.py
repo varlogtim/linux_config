@@ -1,6 +1,6 @@
 """Shared helpers for the config generators (sway/, waybar/, alacritty/, nvim/ gen_*.py).
 
-Host settings: `make -C lc configs` reads [config] from lc/hosts/<hostname>.toml and runs each
+Host settings: `make configs` reads [config] from lc/hosts/<hostname>.toml and runs each
 generator with every key as an environment variable, CFG_<KEY in upper case>=str(value).
 For example `touchpad_accel = "0.3"` arrives as CFG_TOUCHPAD_ACCEL=0.3 and `juggler = false`
 as CFG_JUGGLER=False. Read them only through cfg_str / cfg_flag, so every host setting is

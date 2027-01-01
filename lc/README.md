@@ -1,9 +1,10 @@
 # linux_config engine (Python prototype)
 
 **Where this lives.** `lc/` is a subdirectory of the linux_config repo, next to `sway/`, `waybar/` and the other
-config folders. Run it from here: `cd lc && make ...`. `make configs` reads the config sources from the repo root
+config folders. Run `make ...` from the repository root: the root Makefile passes every target and variable to
+`lc/Makefile`. `cd lc && make ...` and `./lc ...` also work. `make configs` reads the config sources from the repo root
 (the parent of `lc/`); `CONFIG_SRC=<dir>` or `[settings] config_src = "<dir>"` in `hosts/<host>.toml` points it
-elsewhere. Nothing in the repo's own Makefile or per-directory Makefiles is changed by lc.
+elsewhere.
 
 ## Quickstart
 

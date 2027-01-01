@@ -3,7 +3,7 @@
 
 .PHONY: help doctor plan deps outdated bootstrap bootstrap-print system-setup system-setup-print env list configs config-status groups login-tty login-revert
 help doctor plan deps outdated bootstrap bootstrap-print system-setup system-setup-print env list configs config-status groups login-tty login-revert:
-	@$(MAKE) -C lc $@
+	@$(MAKE) --no-print-directory -C lc $@
 
 %:
-	@$(MAKE) -C lc $@
+	@$(MAKE) --no-print-directory -C lc $@
