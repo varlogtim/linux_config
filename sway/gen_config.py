@@ -40,6 +40,8 @@ template_vars = {
     "touchpad_scroll_factor": cfg_str("touchpad_scroll_factor", "1.0"),
     "touchpad_accel": cfg_str("touchpad_accel"),
     "touchpad_tap": cfg_flag("touchpad_tap"),
+    # Passed by lc from the distro file (/usr/lib on Arch, /usr/libexec on Ubuntu).
+    "portal_libexec": os.environ.get("PORTAL_LIBEXEC") or "/usr/lib",
 }
 
 css_template = Template(filename=TEMPLATE_PATH)
