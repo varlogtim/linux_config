@@ -89,7 +89,6 @@ kubectl = ""
 pactl = "pulseaudio-utils"
 notify-send = "libnotify-bin"
 xdg-desktop-portal-wlr = "xdg-desktop-portal-wlr"
-mpd = "mpd"
 docker = "docker.io"
 
 # Waybar: build 0.16.0 from source. spdlog 1.12 and gtk-layer-shell 0.8.2 are below 0.16's mins, and the spdlog wrap
