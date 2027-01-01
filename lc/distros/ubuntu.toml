@@ -36,7 +36,7 @@ waybar-dev = ["libgtkmm-3.0-dev", "libglibmm-2.4-dev", "libgtk-3-dev", "libjsonc
               "libwayland-dev", "wayland-protocols", "libsystemd-dev", "libglib2.0-dev-bin"]
 terminal-dev = ["libfreetype-dev", "libfontconfig-dev", "libxkbcommon-dev"]
 system-runtime = ["pipewire", "pipewire-pulse", "wireplumber", "xdg-desktop-portal", "xdg-desktop-portal-gtk",
-                  "policykit-1", "dbus-user-session", "xwayland", "mesa-vulkan-drivers", "libgl1-mesa-dri", "mesa-va-drivers"]
+                  "policykit-1", "dbus-user-session", "xwayland", "mesa-vulkan-drivers", "libgl1-mesa-dri", "mesa-va-drivers", "adwaita-icon-theme"]
 
 glib-dev = ["libglib2.0-dev", "libglib2.0-dev-bin"]
 launcher-dev = ["libfontconfig-dev", "libfreetype-dev", "libpng-dev", "libcairo2-dev", "libharfbuzz-dev", "libutf8proc-dev"]

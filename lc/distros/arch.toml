@@ -31,7 +31,7 @@ waybar-dev = ["gtkmm3", "glibmm", "gtk3", "jsoncpp", "libsigc++", "libdbusmenu-g
               "glib2-devel", "fmt", "spdlog", "gtk-layer-shell"]
 terminal-dev = ["freetype2", "fontconfig", "libxkbcommon"]
 system-runtime = ["pipewire", "pipewire-pulse", "wireplumber", "xdg-desktop-portal", "xdg-desktop-portal-gtk", "polkit",
-                  "seatd", "xorg-xwayland", "dbus", "mesa", "vulkan-radeon"]
+                  "seatd", "xorg-xwayland", "dbus", "mesa", "vulkan-radeon", "adwaita-icon-theme"]
 
 glib-dev = ["glib2", "glib2-devel"]
 launcher-dev = ["fontconfig", "freetype2", "libpng", "cairo", "fcft", "tllist"]
