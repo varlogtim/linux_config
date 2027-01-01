@@ -2,7 +2,7 @@ description = "swaylock: screen locker (sway config: $mod+Escape -> swaylock -f 
 min = "1.7"          # -f/-c are old; 1.7 = Ubuntu 24.04
 providers = ["distro", "source"]
 check = { cmd = "swaylock", version_cmd = "swaylock --version" }
-# A source build needs /etc/pam.d/swaylock to unlock (root-owned): `lc system-setup` prints the line.
+# A source build needs /etc/pam.d/swaylock to unlock (root-owned): `lc system-setup` offers to write it.
 # The distro package installs that file itself.
 
 [source]

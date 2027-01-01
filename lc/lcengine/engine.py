@@ -536,12 +536,43 @@ class Engine:
         if subprocess.run(cmd).returncode != 0:
             raise LcError("bootstrap: package install failed")
 
-    def system_setup(self) -> None:
-        """Print, never run, the root-only steps (PAM file, udev rules ...)."""
-        if not self.distro.system_setup:
+    def system_setup(self, names: list[str] | None = None, print_only: bool = False) -> None:
+        """The root-only steps (PAM file, udev rules, browser policies ...): show each one, ask, then run it
+        with bash from the config source root (so repo-relative paths work). The steps call sudo themselves.
+        `names` picks steps; print_only (or DRY_RUN=1) only prints; YES=1 runs every picked step without asking."""
+        steps = self.distro.system_setup
+        if not steps:
             print(f"(no system-setup steps for {self.distro.id})")
-        for step, text in self.distro.system_setup.items():
-            print(f"# {step}\n{text.rstrip()}\n")
+            return
+        if unknown := [n for n in names or [] if n not in steps]:
+            raise LcError(f"unknown system-setup step(s): {' '.join(unknown)} (have: {' '.join(steps)})")
+        picked = [(n, steps[n]) for n in names] if names else list(steps.items())
+        print_only = print_only or self.flags.dry_run
+        cwd = self.config_source_root()
+        failed: list[str] = []
+        for step, text in picked:
+            print(f"# {step}\n{text.strip()}\n")
+            if print_only:
+                continue
+            if not self.flags.yes:
+                try:
+                    answer = input(f"Run '{step}' (uses sudo)? [y/N/q] ").strip().lower()
+                except EOFError:
+                    answer = "q"
+                if answer in ("q", "quit"):
+                    say("system-setup stopped; later steps were not run")
+                    break
+                if answer not in ("y", "yes"):
+                    say(f"skipped {step}")
+                    continue
+            if subprocess.run(["bash", "-e", "-c", text], cwd=cwd).returncode == 0:
+                ok(f"{step} done")
+            else:
+                warn(f"{step} failed (the steps after it still get asked)")
+                failed.append(step)
+            print()
+        if failed:
+            raise LcError(f"system-setup step(s) failed: {' '.join(failed)}")
 
     def outdated(self, names: list[str]) -> None:
         import re

@@ -8,8 +8,8 @@ VARS  := $(foreach v,$(sort $(filter-out MAKEFLAGS SHELL,$(.VARIABLES))),$(if $(
 ifeq ($(shell command -v python3),)
 $(error lc needs python3 >= 3.11 (standard library only). Install it first: sudo apt-get install python3 / sudo pacman -S python)
 endif
-.PHONY: help doctor plan deps outdated bootstrap bootstrap-print system-setup env list configs config-status groups login-tty login-revert
-help doctor deps outdated bootstrap bootstrap-print system-setup env list configs config-status login-tty login-revert:
+.PHONY: help doctor plan deps outdated bootstrap bootstrap-print system-setup system-setup-print env list configs config-status groups login-tty login-revert
+help doctor deps outdated bootstrap bootstrap-print system-setup system-setup-print env list configs config-status login-tty login-revert:
 	@$(LC) $@ $(VARS)
 plan:   ; @$(LC) plan $(VARS)
 groups: ; @$(LC) list --groups $(VARS)
